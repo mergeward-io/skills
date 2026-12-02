@@ -14,7 +14,22 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm test
+      # Mergeward stamps the version into each skill it installs and tells an outdated copy by it,
+      # so a change to a skill that keeps the version would never reach a project.
+      - name: A change to a skill bumps the version
+        if: github.event_name == 'pull_request'
+        run: |
+          base="origin/$GITHUB_BASE_REF"
+          if git diff --quiet "$base"...HEAD -- skills; then exit 0; fi
+          old=$(git show "$base:package.json" | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version')
+          new=$(node -p 'require("./package.json").version')
+          if [ "$old" = "$new" ]; then
+            echo "::error::skills/ changed but the version is still $old: bump it in package.json and .claude-plugin/plugin.json."
+            exit 1
+          fi

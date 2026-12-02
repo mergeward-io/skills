@@ -70,8 +70,9 @@ without Mergeward's version stamp, so Mergeward cannot tell an APM install's ver
 
 `npm test` checks the frontmatter and relative links of every skill, and that `package.json`,
 `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` agree. Bump the version in
-both `package.json` and `.claude-plugin/plugin.json` in every change to a skill, and tag the
-release `v<version>`: Mergeward installs a tagged version and reports older copies as outdated.
+both `package.json` and `.claude-plugin/plugin.json` in every change to a skill (CI fails a pull
+request that does not): Mergeward stamps it into each copy it installs and reports older copies
+as outdated.
 
 Mergeward's own tests also check the skills against what it parses (ticket shapes, the gate and
 project files), so a change here may need a matching change there.

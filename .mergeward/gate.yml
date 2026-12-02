@@ -1,0 +1,19 @@
+# Gate rules for this repository. Changes to this file always need a human.
+version: 1
+mode: enforce
+always_human:
+  # Only CI stays behind a human; the skills, the manifests and the README can merge on their own.
+  paths:
+    - ".github/**"
+  changes: []
+auto_merge:
+  max_lines_changed: 1000000
+  max_files_changed: 1000
+  required_checks: [test]
+  # The skills are Markdown; npm test checks them whatever the change touches.
+  require_tests_touched: false
+review:
+  model_review: off
+  max_risk: high
+budget:
+  max_auto_merges_per_day: 1000
