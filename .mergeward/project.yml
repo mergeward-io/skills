@@ -1,0 +1,5 @@
+# This repository and magalhas/mergeward are one project: a change to a skill lands here first,
+# and Mergeward's own tests check the skills against what it parses.
+version: 1
+project: mergeward
+path: skills
