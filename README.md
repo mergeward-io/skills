@@ -76,3 +76,7 @@ as outdated.
 
 Mergeward's own tests also check the skills against what it parses (ticket shapes, the gate and
 project files), so a change here may need a matching change there.
+
+## Licence
+
+[Apache-2.0](LICENSE): free to use, change and share, in any project. Keep the notice with copies you share.

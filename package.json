@@ -2,6 +2,7 @@
   "name": "@mergeward-io/skills",
   "version": "0.0.8",
   "description": "Agent skills for working on a project Mergeward watches",
+  "license": "Apache-2.0",
   "type": "module",
   "files": [
     "skills",
