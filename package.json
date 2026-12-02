@@ -3,6 +3,10 @@
   "version": "0.0.8",
   "description": "Agent skills for working on a project Mergeward watches",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mergeward-io/skills.git"
+  },
   "type": "module",
   "files": [
     "skills",
