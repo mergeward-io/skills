@@ -1,0 +1,14 @@
+{
+  "name": "mergeward",
+  "description": "Mergeward's skills for Claude Code.",
+  "owner": {
+    "name": "Mergeward"
+  },
+  "plugins": [
+    {
+      "name": "mergeward",
+      "source": "./",
+      "description": "Write tickets Mergeward can run, triage the ones it sends back, and manage its gate and project files."
+    }
+  ]
+}

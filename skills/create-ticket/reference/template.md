@@ -1,0 +1,122 @@
+# Ticket templates
+
+Mergeward runs a ticket only when it says how to tell the change is done. Keep these shapes:
+Mergeward's own tests run them through the checks it applies to every ticket, to questions
+and to dependency lines.
+
+## Change
+
+Title: a short imperative sentence, such as `Add a retry to the upload step`.
+
+```markdown
+Why this is needed, in one or two sentences.
+
+## Scope
+
+- What is in.
+- What is out.
+
+## Acceptance criteria
+
+- [ ] First observable outcome.
+- [ ] Second observable outcome, including the tests that prove it.
+
+Related: #12, #15
+depends-on: #12
+```
+
+Leave out `Related:` and `depends-on:` when there are none. When part of the work is a
+person's (a purchase, a setting on the host, a text to supply), list it under
+`## Owner's steps (not for the agent)` before the scope.
+
+## Spike (a question to answer, no code change)
+
+Title starts with `Spike:` (or is a question ending in `?`). No criteria are required;
+Mergeward replies on the ticket instead of opening a pull request.
+
+```markdown
+What we need to find out, and why.
+
+## Questions
+
+- First question?
+- Second question?
+
+Related: #12
+```
+
+## Umbrella (tracks several tickets, is never run)
+
+Title: the goal the tickets share, such as `Uploads that survive a lost connection`.
+
+```markdown
+Umbrella for <the goal>. It tracks <n> tickets; each one lists what it waits for.
+
+## Tickets
+
+- [ ] #21 First ticket title
+- [ ] #22 Second ticket title (after #21)
+- [ ] #23 Third ticket title
+
+## Order
+
+#21 and #23 can start now. #22 follows #21.
+
+Related: #12
+```
+
+Give it the `umbrella` label and no `model:` label. Without the label Mergeward would run its
+task list as acceptance criteria; with it, the umbrella is never run, even when it carries the
+ready label. Mergeward then reads each
+`- [ ] #n` item (or `owner/repo#n` in another repository) as a subtask and keeps a status block
+at the end of the description, between `<!-- mergeward:umbrella:start -->` and
+`<!-- mergeward:umbrella:end -->`. Everything else in the description is free text, so a
+ticket put off until later is named in a sentence, not as a checklist item. Leave out
+`Related:` when there is nothing to link.
+
+## Model labels
+
+A `model:<name>` label picks the model Mergeward implements the ticket with. Use only the
+`model:` labels the repository has (`gh label list` or `glab label list`).
+
+1. Follow the repository's own habit first. List recent tickets with a model label
+   (`gh issue list --state all --limit 40 --json number,title,labels` or
+   `glab issue list --all --per-page 40 --output json`) and match the new ticket to the closest
+   ones in size and risk.
+2. Without enough history, rank the labels the repository has from smallest model to largest
+   and pick by the work:
+
+   | Work | Pick |
+   | --- | --- |
+   | Docs, copy, renames, config, a one-file change with no new logic | The smallest (for example `model:haiku`) |
+   | A contained feature or fix in one area, with its tests; a page or a component in a layout that exists | A middle one (for example `model:sonnet`) |
+   | Changes across several modules; schema migrations; auth, security, payments, concurrency; anything the gate always sends to a person; a new page whose design and copy are the work, such as a landing page | A large one (for example `model:opus`) |
+   | A spike or open design question; the hardest cross-cutting change | The largest the repository has (for example `model:fable`), else the large one |
+
+Every ticket gets one, with a short reason in the draft. Leave it out only when the repository
+has no `model:` labels (say so), and never put one on an umbrella.
+
+## Dependencies
+
+One line per ticket list, on a line of its own: `depends-on: #12` or `depends-on: #12, #13`.
+Once the ticket exists (say as #20), add the native link as well, one per dependency. Mergeward
+reads it the same way as the line: the ticket waits until #12 is merged or closed.
+
+- GitHub ("blocked by"; the API takes the blocker's id, not its number):
+
+  ```sh
+  id=$(gh api "repos/{owner}/{repo}/issues/12" --jq .id)
+  gh api -X POST "repos/{owner}/{repo}/issues/20/dependencies/blocked_by" -F issue_id="$id"
+  ```
+
+- GitLab ("is blocked by"; Premium and Ultimate only), with the project's numeric `id` from
+  `glab api projects/:id`:
+
+  ```sh
+  glab api -X POST "projects/:id/issues/20/links" \
+    -f target_project_id=<project id> -f target_issue_iid=12 -f link_type=is_blocked_by
+  ```
+
+Only link tickets of the same repository: Mergeward ignores a blocker in another one. When
+adding a dependency to a ticket that already exists, change its `depends-on:` line and add
+the link, so the two agree.

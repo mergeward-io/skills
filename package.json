@@ -1,0 +1,16 @@
+{
+  "name": "@mergeward-io/skills",
+  "version": "0.0.8",
+  "description": "Agent skills for working on a project Mergeward watches",
+  "type": "module",
+  "files": [
+    "skills",
+    ".claude-plugin"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node scripts/check.mjs"
+  }
+}

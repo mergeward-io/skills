@@ -1,0 +1,10 @@
+{
+  "name": "mergeward",
+  "version": "0.0.8",
+  "description": "Write tickets Mergeward can run, triage the ones it sends back, and manage its gate and project files.",
+  "homepage": "https://mergeward.io",
+  "repository": "https://github.com/mergeward-io/skills",
+  "author": {
+    "name": "Mergeward"
+  }
+}

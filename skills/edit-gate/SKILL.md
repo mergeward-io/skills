@@ -1,0 +1,89 @@
+---
+name: edit-gate
+description: Write a first `.mergeward/gate.yml` for a repository, or change an existing one, from what the user wants in plain words. Fills in rules from the repository and flags every change that loosens the gate. Use when setting up or changing Mergeward's gate rules.
+---
+
+# Write or edit the gate rules
+
+Turn what the user wants ("anything touching billing or migrations needs me", "require the
+`test` check", "turn on enforce") into a change to `.mergeward/gate.yml`. Nothing is written
+until the user has seen the full new file and confirmed. The fields, defaults and
+examples are in [the reference](reference/gate.md); write only those fields, since the gate
+rejects any other key.
+
+## 1. Check the tools
+
+Pick the CLI from the `origin` remote: `gh` for GitHub, `glab` for GitLab. Run
+`gh auth status` or `glab auth status`. If the CLI is not installed or not logged in, stop
+and say so plainly (for example "`gh` is not installed" or "`gh` is not logged in: run
+`gh auth login`"). Do not try another way to reach the host.
+
+## 2. Read the current rules from the default branch
+
+Find the default branch (`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`, or
+`glab repo view` / `git symbolic-ref refs/remotes/origin/HEAD`), then `git fetch origin` and
+read the file with `git show origin/<default>:.mergeward/gate.yml`. Never read it from the
+working copy: a local edit or another branch is not the rules in force. If the file is not
+there, this is a first file (step 3). If it is there, start from it and keep every field
+and comment the user did not ask to change.
+
+## 3. First file: propose, do not assume
+
+Propose each of these and ask the user to confirm each one on its own:
+
+- `mode: shadow`. The gate only reports what it would do, so it can be tuned safely first.
+- `always_human.paths`, from what the repository contains (list the tree of the default
+  branch): CI workflows (`.github/**`, `.gitlab-ci.yml`), migrations (`**/migrations/**`,
+  `db/migrate/**`), auth, billing, infrastructure (`terraform/**`, `infra/**`, `deploy/**`,
+  `Dockerfile`). Only suggest directories that exist, and say which one prompted each.
+- `auto_merge.required_checks`, from the check names on recent commits of the default branch:
+  `gh api repos/{owner}/{repo}/commits/<default>/check-runs --jq '.check_runs[].name'` for a
+  few recent commits (or `gh run list --branch <default>`), or `glab api` on
+  `projects/:id/repository/commits/<sha>/statuses`. Suggest only names seen on recent
+  commits, and drop flaky or optional ones when the user says so.
+
+Keep the other fields at the defaults (leave them out) unless the user asks.
+
+## 4. Changes to an existing file
+
+Apply what the user asked, and nothing else. Then sort the changes into two lists.
+
+**Loosens the gate** (listed separately, each confirmed separately):
+
+- removing an `always_human.paths` entry or an `always_human.changes` type
+- raising `auto_merge.max_lines_changed`, `auto_merge.max_files_changed` or
+  `budget.max_auto_merges_per_day`
+- removing a name from `auto_merge.required_checks`
+- `auto_merge.require_tests_touched: false`
+- `review.model_review: off`
+- raising `review.max_risk`
+- changing `review.agent` (another model judges the risk)
+- `mode: enforce`
+
+**Tightens or neutral**: everything else (adding a path, lowering a limit, adding a check).
+
+Switching to `mode: enforce` also needs `post_merge.health_url`; ask for it if the file has
+none. Before suggesting enforce, point to the shadow-mode report: run
+`pnpm mergeward report` and read what the gate would have done. Suggest enforce only if the
+report looks right, and say so if there is no report yet.
+
+## 5. Confirm
+
+Show, before writing anything: the **full new file**, a plain-language summary of what
+changes, and the loosening changes as their own list, each with a question. Do not write
+anything until the user has confirmed each loosening change on its own; a loosening change
+they do not confirm is left out. Apply their edits and show it again.
+
+Check the file against the reference's rules before showing it (only known fields, version
+`1`, change types and risks from the lists).
+
+## 6. Write it on a branch and open one pull request
+
+- Create a branch from the default branch, for example `mergeward/gate-rules`. Never commit
+  or push to the default branch.
+- Write `.mergeward/gate.yml`, commit, push the branch, and open one pull request:
+  `gh pr create --title "<title>" --body-file <file>` or
+  `glab mr create --title "<title>" --description "$(cat <file>)"`.
+- Put the summary and the loosening changes in the description.
+- Tell the user that this pull request always needs a person to merge it, because
+  `.mergeward/**` is protected and Mergeward never merges it on its own. Report the URL.
