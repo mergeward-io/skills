@@ -74,6 +74,10 @@ both `package.json` and `.claude-plugin/plugin.json` in every change to a skill 
 request that does not): Mergeward stamps it into each copy it installs and reports older copies
 as outdated.
 
+A push to `main` with a version that is not on npm yet publishes it as
+[`@mergeward/skills`](https://www.npmjs.com/package/@mergeward/skills), which Mergeward
+depends on.
+
 Mergeward's own tests also check the skills against what it parses (ticket shapes, the gate and
 project files), so a change here may need a matching change there.
 
