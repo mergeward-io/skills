@@ -61,6 +61,17 @@ repository has no `model:` labels, and say so. If the user wants a `model:` labe
 exist, ask before creating it (`gh label create` or `glab label create`). Do not create labels
 without an answer.
 
+## Agent, way to run and repositories
+
+- An `agent:<name>` label picks the coding agent for the ticket; a `runner:<way>` label picks the
+  way to run it (for example on GitHub Actions). Add one only when the user asks for an agent
+  or a way to run, and only when the repository has that label (`gh label list`). If it does not,
+  ask before creating it, as for `model:` labels. Never add either unasked.
+- When the repository has a `.mergeward/project.yml`, a ticket runs across the project's
+  repositories. A line of its own, `repos: <path>, <path>`, narrows it to those members by their
+  `path`; the ticket's own repository is always included. Write the line only when the user says
+  which repositories the change touches.
+
 ## 5. Several tickets at once
 
 When the user asks for more than one ticket for the same goal (a feature in parts, the
