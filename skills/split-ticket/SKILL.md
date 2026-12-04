@@ -52,7 +52,7 @@ Show, before anything is created: the parts in order with their full bodies and 
 dependencies between them, a table mapping each original criterion to its part (or to
 "dropped"), and the estimated size against the limits. Do not create anything until the user
 confirms. Apply their changes and show it again. Do not add a `ready` label to any part
-unless the user says so.
+unless the user says so. A ready ticket starts only when its author or an assignee is someone the repository trusts, so assign it when someone else or Mergeward wrote it.
 
 ## 5. Create
 

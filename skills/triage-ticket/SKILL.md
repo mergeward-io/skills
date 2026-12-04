@@ -1,6 +1,6 @@
 ---
 name: triage-ticket
-description: Triage a ticket Mergeward sent back, labelled mergeward:needs-info or mergeward:failed. Reads Mergeward's comment, explains what is missing or what failed, helps fix the description and puts the ready label back after the user confirms.
+description: Triage a ticket Mergeward sent back (mergeward:needs-info or mergeward:failed) or whose pull request it handed to a person. Reads Mergeward's comment, explains what is missing or what failed, helps fix the description and puts the ready label back, or posts a /mergeward comment, after the user confirms.
 ---
 
 # Triage a ticket Mergeward sent back
@@ -15,10 +15,11 @@ Look at the labels:
 
 - `mergeward:needs-info`: go to "Needs info".
 - `mergeward:failed`: go to "Failed".
-- Anything else (running, pr-open, waiting, answered, merged, or no Mergeward label): say
+- `mergeward:pr-open`: go to "Handed to a person".
+- Anything else (running, waiting, answered, merged, or no Mergeward label): say
   which state the ticket is in and stop. Edit nothing, add no label.
 
-The ready label is the one the repository's Mergeward setup uses (usually `mergeward`). If it is
+The ready label is the one the repository's Mergeward setup uses (usually `ready`). If it is
 not clear from the comment, which names it ("add the `…` label again"), ask the user.
 
 ## Needs info
@@ -43,8 +44,24 @@ not clear from the comment, which names it ("add the `…` label again"), ask th
      edit the description with the user, as in "Needs info".
 3. Offer to add the ready label.
 
+## Handed to a person
+
+A ticket whose pull request Mergeward gave up fixing keeps `mergeward:pr-open`, so its labels look
+fine. Find its pull request (linked from the ticket or Mergeward's comments) and read the pull
+request's comments (`gh pr view <n> --comments` or `glab mr view <n> --comments`).
+
+1. If Mergeward's latest comment there is not the hand-over ("Mergeward tried N times to fix this
+   pull request and is handing it to you"), or someone commented after it, say the pull request is
+   in progress and stop. Edit nothing.
+2. Otherwise summarise in a few lines what Mergeward tried and why the pull request still cannot merge.
+3. Offer the two ways on: push a fix to the branch, or comment `/mergeward <what to change>` on the
+   pull request (for a conflict, `/mergeward Resolve conflicts`).
+4. Post a comment only after the user confirms its exact text. Otherwise change nothing.
+
 ## Put the ready label back
 
 Ask the user to confirm. Only after a clear yes, add the ready label and remove
 `mergeward:needs-info` or `mergeward:failed`. If the user says no or does not answer, leave the
 labels as they are.
+
+A ready ticket starts only when its author or an assignee is someone the repository trusts, so assign it when someone else or Mergeward wrote it.
