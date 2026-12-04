@@ -102,7 +102,7 @@ milestone and issue type where used, and whether it will carry the ready label (
 For more than a few tickets, write the full drafts to a file the user can open and show a table
 of titles, labels and dependencies in the conversation. For several tickets, show every one
 and the umbrella. Do not create anything until the user confirms. Add the ready label (named
-`ready` unless the user says the repository uses another) only if the user asks for it.
+`ready` unless the user says the repository uses another) only if the user asks for it. A ready ticket starts only when its author or an assignee is someone the repository trusts, so assign it when someone else or Mergeward wrote it.
 
 ## 8. Create
 

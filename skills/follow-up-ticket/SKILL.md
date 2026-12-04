@@ -47,7 +47,7 @@ and the author. Look at the code the comment is about before drafting.
   questions you show the user instead.
 - If it must wait for another ticket, add a line of its own, `depends-on: #<n>`.
 - Pick labels only from `gh label list` or `glab label list`. Never add a `ready` label
-  unless the user says so.
+  unless the user says so; if they do, add: A ready ticket starts only when its author or an assignee is someone the repository trusts, so assign it when someone else or Mergeward wrote it.
 - Give the ticket a `model:` label, without waiting to be asked, with a one-line reason. Match
   the repository's recent tickets first; otherwise pick by size and risk, as in
   [the template](reference/template.md#model-labels). Leave it out only when the repository has
