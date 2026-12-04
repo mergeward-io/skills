@@ -77,6 +77,24 @@ at the end of the description, between `<!-- mergeward:umbrella:start -->` and
 ticket put off until later is named in a sentence, not as a checklist item. Leave out
 `Related:` when there is nothing to link.
 
+## Agent and runner labels, and the repos line
+
+- `agent:<name>` makes Mergeward use that coding agent for the ticket.
+- `runner:<way>` makes Mergeward run the ticket in that way (for example on GitHub Actions).
+
+Add one only when the user asks for it and the repository has the label; ask before creating
+one. Never add either unasked.
+
+When the repository has a `.mergeward/project.yml`, a ticket runs across all the project's
+repositories. To narrow it, put a line of its own in the body, with member paths separated by
+commas; the ticket's own repository is always included:
+
+```markdown
+repos: api, web
+```
+
+Write it only when the user says which repositories the change touches.
+
 ## Model labels
 
 A `model:<name>` label picks the model Mergeward implements the ticket with. Use only the

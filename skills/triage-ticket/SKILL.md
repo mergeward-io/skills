@@ -1,6 +1,6 @@
 ---
 name: triage-ticket
-description: Triage a ticket Mergeward sent back (mergeward:needs-info or mergeward:failed) or whose pull request it handed to a person. Reads Mergeward's comment, explains what is missing or what failed, helps fix the description and puts the ready label back, or posts a /mergeward comment, after the user confirms.
+description: Triage a ticket Mergeward sent back (mergeward:needs-info or mergeward:failed), answered (mergeward:answered), is holding for another ticket (mergeward:waiting) or whose pull request it handed to a person. Reads Mergeward's comment, explains what is missing, what failed or what it waits for, helps fix the description and puts the ready label back, or posts a /mergeward comment, after the user confirms.
 ---
 
 # Triage a ticket Mergeward sent back
@@ -16,8 +16,10 @@ Look at the labels:
 - `mergeward:needs-info`: go to "Needs info".
 - `mergeward:failed`: go to "Failed".
 - `mergeward:pr-open`: go to "Handed to a person".
-- Anything else (running, waiting, answered, merged, or no Mergeward label): say
-  which state the ticket is in and stop. Edit nothing, add no label.
+- `mergeward:answered`: go to "Answered".
+- `mergeward:waiting`: go to "Waiting".
+- Anything else (running, merged, or no Mergeward label): say which state the ticket is in
+  and stop. Edit nothing, add no label.
 
 The ready label is the one the repository's Mergeward setup uses (usually `ready`). If it is
 not clear from the comment, which names it ("add the `…` label again"), ask the user.
@@ -57,6 +59,24 @@ request's comments (`gh pr view <n> --comments` or `glab mr view <n> --comments`
 3. Offer the two ways on: push a fix to the branch, or comment `/mergeward <what to change>` on the
    pull request (for a conflict, `/mergeward Resolve conflicts`).
 4. Post a comment only after the user confirms its exact text. Otherwise change nothing.
+
+## Answered
+
+Mergeward answered the ticket instead of changing code. The answer is in its comment.
+
+1. Summarise the answer in a few lines and point to the comment.
+2. Say that a reply starting `/mergeward` on the ticket follows it up. Offer to draft one.
+3. Post the comment only after the user confirms its exact text. Otherwise change nothing.
+
+## Waiting
+
+Mergeward holds the ticket until another one is done.
+
+1. Name the ticket Mergeward's comment says it waits for.
+2. Say the ticket starts on its own once that one is merged or closed, and that adding the
+   ready label starts it now.
+3. Offer to add the ready label. Only after a clear yes, add it (see the note on trust at the
+   end). Otherwise change nothing.
 
 ## Put the ready label back
 
