@@ -3,6 +3,7 @@
 // - every directory under skills/ has a SKILL.md whose frontmatter parses, uses only fields
 //   Claude Code reads, names the directory and has a description;
 // - every relative link in a SKILL.md points to a file inside that skill;
+// - the README's list of skills and the directories under skills/ are the same;
 // - package.json, .claude-plugin/plugin.json and .claude-plugin/marketplace.json agree.
 //
 // Bump the version in package.json and .claude-plugin/plugin.json in every change to a skill:
@@ -87,6 +88,11 @@ for (const name of names) {
     }
   }
 }
+
+const readme = readFileSync(join(root, "README.md"), "utf8");
+const inReadme = [...readme.matchAll(/^- `([\w-]+)`:/gm)].map((m) => m[1]).sort();
+for (const name of names) if (!inReadme.includes(name)) problems.push(`README.md: does not list the ${name} skill`);
+for (const name of inReadme) if (!names.includes(name)) problems.push(`README.md: lists ${name}, which has no directory under skills/`);
 
 const pkg = json("package.json");
 const plugin = json(".claude-plugin/plugin.json");

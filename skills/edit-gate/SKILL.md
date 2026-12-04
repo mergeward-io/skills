@@ -62,8 +62,11 @@ Apply what the user asked, and nothing else. Then sort the changes into two list
 
 **Tightens or neutral**: everything else (adding a path, lowering a limit, adding a check).
 
-Switching to `mode: enforce` also needs `post_merge.health_url`; ask for it if the file has
-none. Before suggesting enforce, point to the repository's page on the Mergeward
+`post_merge.health_url` is optional for enforce: offer it, and say that without it only
+deployments are watched. The file alone does not switch enforce on: the repository's owner
+also presses **Switch on enforce** on its page of the dashboard (or passes `--enforce` to the
+local script). Until then the gate says the rules say enforce but enforce has not been
+unlocked for the repository. Tell the user so whenever a change sets `mode: enforce`. Before suggesting enforce, point to the repository's page on the Mergeward
 dashboard: it shows how often the gate matched what people did and says when the repository has
 earned enforce. Only with the local script (a clone of Mergeward), run `pnpm mergeward report`
 instead and read what the gate would have done. Suggest enforce only if the
