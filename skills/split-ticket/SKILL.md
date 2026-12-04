@@ -43,8 +43,10 @@ and say so plainly (for example "`gh` is not installed" or "`gh` is not logged i
   habit on recent tickets first; otherwise pick by size and risk, as in
   [the templates](reference/template.md#model-labels). A part may need a different model from
   the original. Leave the label out only when the repository has no `model:` labels, and say so.
-- The original becomes the umbrella: the comment in step 6 lists the parts in order. Do not
-  create a separate umbrella ticket.
+- The original is kept as the record, not as an umbrella Mergeward tracks: Mergeward treats an
+  issue as an umbrella only when it has the `umbrella` label and a `- [ ] #n` checklist in its
+  description. The comment in step 6 links the parts in order. Do not create a separate umbrella
+  ticket. Never mark the original `ready` while its parts run: it would run again as one big ticket.
 
 ## 4. Confirm
 
@@ -81,4 +83,6 @@ on: the `depends-on:` line already makes Mergeward wait.
 Add one comment to the original listing the parts, in order, as `- #n title` with their
 dependencies and any dropped criteria: `gh issue comment <n> --body-file <file>` or
 `glab issue note <n> --message "$(cat <file>)"`. Do not close, relabel or edit the original.
-Only if the user says so, close it or change its labels afterwards. Report the URLs.
+Then offer, and do only if the user agrees, one of: closing the original, or making it a real
+umbrella (add the `umbrella` label and a `- [ ] #n` checklist of the parts to its description,
+as `create-ticket`'s umbrella template shows). Never add `ready` to it. Report the URLs.
