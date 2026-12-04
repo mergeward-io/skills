@@ -67,7 +67,10 @@ Related: #12
 
 Give it the `umbrella` label and no `model:` label. Without the label Mergeward would run its
 task list as acceptance criteria; with it, the umbrella is never run, even when it carries the
-ready label. Mergeward then reads each
+ready label. But that label marks every ticket in the checklist that has not started as
+ready, once, and removing it does not undo that: add it only when the user asks for the
+whole group to run. Mergeward tracks the umbrella only once its author is the owner or a
+member, or it is assigned to one. It then reads each
 `- [ ] #n` item (or `owner/repo#n` in another repository) as a subtask and keeps a status block
 at the end of the description, between `<!-- mergeward:umbrella:start -->` and
 `<!-- mergeward:umbrella:end -->`. Everything else in the description is free text, so a

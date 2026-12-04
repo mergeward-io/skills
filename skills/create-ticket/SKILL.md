@@ -76,9 +76,14 @@ outcome of a spike, a list agreed in conversation):
   each waits for, using the umbrella template in [the templates](reference/template.md). With
   two, offer one. If an open umbrella already covers this goal, propose adding the tickets to it
   instead of creating another.
-- The umbrella gets the `umbrella` label and no `model:` label. The label tells Mergeward to
-  track the tickets in its checklist (status, pull requests, cost) and never run it, even with
-  the ready label, so the user can mark a whole milestone ready with the umbrella in it.
+- The umbrella gets the `umbrella` label and no `model:` label. Mergeward never runs it, even
+  with the ready label, so the user can mark a whole milestone ready with the umbrella in it.
+  It tracks the tickets in its checklist (status, pull requests, cost) only once someone the
+  repository trusts vouches for the umbrella, as for a ticket: its author is the owner or a
+  member, or it is assigned to one. So assign an umbrella that someone else or Mergeward wrote.
+  The ready label on an umbrella makes every ticket in its checklist that has not started
+  ready, once; taking the label off afterwards does not undo that. So add it to an umbrella
+  only when the user asks for the whole group to run.
   Without the label Mergeward would run its task list as acceptance criteria. If the
   repository has no `umbrella` label yet, say so in the draft and create it with the umbrella
   (`gh label create umbrella` or `glab label create umbrella`) once the user confirms.

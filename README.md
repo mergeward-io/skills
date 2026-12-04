@@ -11,7 +11,7 @@ plugin and plugin marketplace.
 - `manage-project`: create or change a project's `.mergeward/project.yml` in every member
   repository (and the umbrella) at once, one pull request per repository.
 - `split-ticket`: split a large ticket into parts that can each ship alone.
-- `triage-ticket`: check whether a ticket is ready for Mergeward.
+- `triage-ticket`: triage a ticket Mergeward sent back, or whose pull request it handed to a person.
 
 Every skill shows its full draft and writes nothing until you confirm. Ask in your own words
 ("create tickets for this", "split #120"), or type `/` and choose one.
@@ -20,7 +20,7 @@ Every skill shows its full draft and writes nothing until you confirm. Ask in yo
 
 Use one of these per project, not several: each skill would appear twice.
 
-**From Mergeward.** The repository's setup page, or `pnpm mergeward skills --repo owner/name` (the local script, run from a clone of Mergeward), opens a
+**From Mergeward.** The button on the repository's settings page, or `pnpm mergeward skills --repo owner/name` (the local script, run from a clone of Mergeward), opens a
 pull request that writes `.claude/skills/mergeward-<skill>/` (or `.agents/skills`,
 `.github/skills`). Mergeward stamps each copy with its version and says when it is outdated or
 was edited by hand.

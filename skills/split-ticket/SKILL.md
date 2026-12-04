@@ -44,8 +44,8 @@ and say so plainly (for example "`gh` is not installed" or "`gh` is not logged i
   [the templates](reference/template.md#model-labels). A part may need a different model from
   the original. Leave the label out only when the repository has no `model:` labels, and say so.
 - The original is kept as the record, not as an umbrella Mergeward tracks: Mergeward treats an
-  issue as an umbrella only when it has the `umbrella` label and a `- [ ] #n` checklist in its
-  description. The comment in step 6 links the parts in order. Do not create a separate umbrella
+  issue as an umbrella when it has the `umbrella` label; the `- [ ] #n` checklist in its
+  description is what it tracks. The comment in step 6 links the parts in order. Do not create a separate umbrella
   ticket. Never mark the original `ready` while its parts run: it would run again as one big ticket.
 
 ## 4. Confirm
