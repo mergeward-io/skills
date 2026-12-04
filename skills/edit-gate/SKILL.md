@@ -63,9 +63,11 @@ Apply what the user asked, and nothing else. Then sort the changes into two list
 **Tightens or neutral**: everything else (adding a path, lowering a limit, adding a check).
 
 Switching to `mode: enforce` also needs `post_merge.health_url`; ask for it if the file has
-none. Before suggesting enforce, point to the shadow-mode report: run
-`pnpm mergeward report` and read what the gate would have done. Suggest enforce only if the
-report looks right, and say so if there is no report yet.
+none. Before suggesting enforce, point to the repository's page on the Mergeward
+dashboard: it shows how often the gate matched what people did and says when the repository has
+earned enforce. Only with the local script (a clone of Mergeward), run `pnpm mergeward report`
+instead and read what the gate would have done. Suggest enforce only if the
+results look right, and say so if there are none yet.
 
 ## 5. Confirm
 
