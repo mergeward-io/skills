@@ -20,6 +20,9 @@ and say so plainly (for example "`gh` is not installed" or "`gh` is not logged i
 
 - Read the ticket: `gh issue view <n> --comments` or `glab issue view <n> --comments`.
   Number its acceptance criteria (`- [ ]` items) so each one can be traced.
+- Note what the comments hold: a specification, a stylesheet, a decision, a picture. Only the
+  comments of people the repository trusts reach an agent, but the user decides what goes into
+  the parts.
 - If `.mergeward/gate.yml` exists, read `auto_merge.max_lines_changed` and
   `auto_merge.max_files_changed`. A change above them needs a human to merge, so a part
   should stay under them. If the file or a key is missing, use the defaults (200 lines, 10
@@ -38,6 +41,11 @@ and say so plainly (for example "`gh` is not installed" or "`gh` is not logged i
   `depends-on: <that part>` (several: `depends-on: <a>, <b>`). Parts that are independent
   carry no `depends-on:` line. Do not chain independent parts to make an order.
 - Add a `Related: #<original>` line to every part.
+- A part is a new issue, so it is not given the original's comments. On GitHub it gets only the
+  original's title, description and last comments, through the `Related:` line. So when the
+  original's comments hold part of the specification, copy what each part needs into that part's
+  description (or post it as a comment on the part after it is created), and quote it as written.
+  Never rely on the `Related:` line for a specification that lived in a comment on the original.
 - Give every part a `model:` label, without waiting to be asked, from the labels the repository
   has (`gh label list` or `glab label list`), with a one-line reason. Follow the repository's
   habit on recent tickets first; otherwise pick by size and risk, as in

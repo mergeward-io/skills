@@ -31,9 +31,14 @@ not clear from the comment, which names it ("add the `…` label again"), ask th
 3. Draft the new description: the user's answers worked into the existing text, keeping what is
    already there. It needs a scope and acceptance criteria as a task list (`- [ ] ...`), or an
    "Acceptance criteria" heading with a list under it.
-4. Show the full new description and wait for the user to confirm it. Then edit the ticket
+4. A long answer, or a picture, can go in a comment from the user instead. Mergeward reads a
+   comment only from someone the repository trusts (the owner, a member or a trusted author), so
+   use this only when the user is one of them. The description still gets the scope and the
+   acceptance criteria. Post the comment only after the user confirms its exact text. A picture
+   is one the user attaches to the comment themselves.
+5. Show the full new description and wait for the user to confirm it. Then edit the ticket
    (`gh issue edit` or `glab issue update`).
-5. Offer to add the ready label (see "Put the ready label back").
+6. Offer to add the ready label (see "Put the ready label back").
 
 ## Failed
 
