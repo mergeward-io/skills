@@ -24,6 +24,20 @@ Look at the labels:
 The ready label is the one the repository's Mergeward setup uses (usually `ready`). If it is
 not clear from the comment, which names it ("add the `…` label again"), ask the user.
 
+## Reason and confidence
+
+Give every change you propose to a ticket (a new description or added acceptance criteria, a label, a duplicate to close) a one-line reason and a confidence:
+
+- **high**: the ticket's own text or the repository's recent tickets settle it.
+- **medium**: they point that way but do not settle it.
+- **low**: it is a guess.
+
+Show both beside each change. When you offer the choice, offer "apply all", "apply the high
+ones, ask me about the rest" and "apply none". Apply nothing before the user answers. The ready
+label is never one of the high ones: it stays a separate question, asked as below.
+
+When you change a ticket that exists, put each change's reason in the comment you leave on it.
+
 ## Needs info
 
 1. Quote Mergeward's questions from its comment, as they are written.

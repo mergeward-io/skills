@@ -9,6 +9,20 @@ Read one large ticket, propose smaller tickets that can each ship alone, and wai
 confirmation before creating anything. Every part follows the shapes in
 [the templates](reference/template.md), which Mergeward's own readiness check accepts.
 
+## Reason and confidence
+
+Give every change you propose to a ticket (a split, a `model:` label, a dependency, a dropped criterion, a duplicate to close) a one-line reason and a confidence:
+
+- **high**: the ticket's own text or the repository's recent tickets settle it.
+- **medium**: they point that way but do not settle it.
+- **low**: it is a guess.
+
+Show both beside each change. When you offer the choice, offer "apply all", "apply the high
+ones, ask me about the rest" and "apply none". Apply nothing before the user answers. The ready
+label is never one of the high ones: it stays a separate question, asked as below.
+
+The comment you leave on the original (step 6) gives each part's reason.
+
 ## 1. Check the tools
 
 Pick the CLI from the `origin` remote: `gh` for GitHub, `glab` for GitLab. Run
@@ -59,9 +73,9 @@ and say so plainly (for example "`gh` is not installed" or "`gh` is not logged i
 ## 4. Confirm
 
 Show, before anything is created: the parts in order with their full bodies and `model:` labels, the
-dependencies between them, a table mapping each original criterion to its part (or to
+dependencies between them, each with its reason and confidence, a table mapping each original criterion to its part (or to
 "dropped"), and the estimated size against the limits. Do not create anything until the user
-confirms. Apply their changes and show it again. Do not add a `ready` label to any part
+answers; offer the choices from "Reason and confidence". Apply their changes and show it again. Do not add a `ready` label to any part
 unless the user says so. A ready ticket starts only when its author or an assignee is someone the repository trusts, so assign it when someone else or Mergeward wrote it.
 
 ## 5. Create
