@@ -63,6 +63,15 @@ When you change a ticket that exists, put each change's reason in the comment yo
    - Change the ticket first when the cause is in it: unclear scope, criteria that cannot be met,
      a change too big for one run, or the same failure twice. Say what to change. Offer to
      edit the description with the user, as in "Needs info".
+   - When the comment says `The agent timed out`, read whether it names unfinished work: a paragraph
+     starting "What the agent had changed when it stopped is on a branch of its own", then a
+     `mergeward/partial/…` branch with a link. Say what that paragraph says a retry does:
+     - "A retry starts from it and carries on, checking it first; delete the branch to have the
+       retry start from scratch instead.": a retry carries on from that branch. To start over,
+       the user deletes the branch before retrying.
+     - "A retry starts from scratch." (or no such paragraph): a retry starts again from an empty
+       checkout, so retrying as is will likely time out again. Splitting the ticket (the
+       `split-ticket` skill) or raising the agent time limit, as the comment says, is the way on.
 3. Offer to add the ready label.
 
 ## Pull request open
@@ -112,6 +121,17 @@ the headline, and "Shadow:" in front of it in shadow mode.
      `Not merged: Waiting: …`. Quote the wait and until when, as written (for example merge hours,
      a dated freeze, or the daily auto-merge budget). Say the pull request needs nothing from the
      user: Mergeward merges it on its own once the wait ends, if its last commit has not changed.
+     The same comment can end `Not merged: ` with no "Waiting:", for one of three other waits. Match
+     them by their words, say what each waits for, and say the user need do nothing: Mergeward goes
+     on by itself.
+     - `#N is merging into <branch> first. This pull request waits its turn: …`: another pull
+       request on the branch merges first (one auto-merge at a time, oldest verdict first). This one
+       goes after it.
+     - `The post-merge watch of #N on <branch> is still open. This pull request merges once it passes, …`:
+       it waits for the watch of the earlier merge to pass.
+     - `Waiting for the host to merge <branch> into the branch; the gate judges the new commit once its
+       checks have run.`: the branch is being brought up to date; the gate judges the new commit
+       once its checks have run.
    - **Shadow mode.** The first line is `**Mergeward gate (shadow mode): would auto-merge**`, or
      `**Mergeward gate (shadow mode): needs a human**` (or `… the change set needs a human`), and a
      line says "Shadow mode records the decision and merges nothing". Say Mergeward will not merge
