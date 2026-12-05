@@ -9,6 +9,20 @@ Turn the user's short description into a ticket with a title, a scope and a chec
 acceptance criteria. Show the full draft and wait for confirmation before creating anything.
 The shapes to use are in [the templates](reference/template.md).
 
+## Reason and confidence
+
+Give every change you propose to a ticket (a label, a `model:` label, a type, a milestone, a duplicate to close, added acceptance criteria) a one-line reason and a confidence:
+
+- **high**: the ticket's own text or the repository's recent tickets settle it.
+- **medium**: they point that way but do not settle it.
+- **low**: it is a guess.
+
+Show both beside each change. When you offer the choice, offer "apply all", "apply the high
+ones, ask me about the rest" and "apply none". Apply nothing before the user answers. The ready
+label is never one of the high ones: it stays a separate question, asked as below.
+
+When you change a ticket that exists (an umbrella you add tickets to), put each change's reason in the comment you leave on it.
+
 ## 1. Check the tools
 
 Pick the CLI from the `origin` remote: `gh` for GitHub, `glab` for GitLab. Run
@@ -124,7 +138,7 @@ Show the whole draft: title, full body, labels (the `model:` label and its reaso
 milestone and issue type where used, and whether it will carry the ready label (default: no).
 For more than a few tickets, write the full drafts to a file the user can open and show a table
 of titles, labels and dependencies in the conversation. For several tickets, show every one
-and the umbrella. Do not create anything until the user confirms. Add the ready label (named
+and the umbrella. Do not create anything until the user answers; offer the choices from "Reason and confidence". Add the ready label (named
 `ready` unless the user says the repository uses another) only if the user asks for it. A ready ticket starts only when its author or an assignee is someone the repository trusts, so assign it when someone else or Mergeward wrote it.
 
 ## 8. Create
