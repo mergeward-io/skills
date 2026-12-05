@@ -33,6 +33,23 @@ list is refused. A gate older than this field refuses the whole file, so every p
 would need a person: write it only when the user asks for it, and tell them it needs a
 Mergeward that reads `auto_merge.only_paths`.
 
+## Review rules: `.mergeward/review.md`
+
+An optional file of plain-English rules for the model review. It is not YAML and has no
+fields; the table above does not apply to it.
+
+- Read from the default branch, like `gate.yml`. A change to it always needs a person.
+- A rule can only raise the risk or say the change does not match the ticket. Anything that
+  would lower the risk, skip the review or approve is ignored, so never write it.
+- Over 20,000 characters it is not cut: the review is not run and every pull request needs a person.
+- With `review.model_review: off` the file does nothing.
+- On the server, a runner older than 0.4.0 reviews without it and its verdict does not count.
+
+```markdown
+- Anything that changes how invoices are rounded is high risk.
+- A change to the refund flow that has no matching ticket does not match the ticket.
+```
+
 ## A first file
 
 ```yaml

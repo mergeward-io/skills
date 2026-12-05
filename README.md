@@ -7,7 +7,7 @@ plugin and plugin marketplace.
 
 - `create-ticket`: draft a ticket Mergeward can run.
 - `follow-up-ticket`: turn a pull request review comment into a ticket that links it.
-- `edit-gate`: write or change `.mergeward/gate.yml`, flagging every change that loosens the gate.
+- `edit-gate`: write or change `.mergeward/gate.yml`, flagging every change that loosens the gate, and write review rules in `.mergeward/review.md`.
 - `manage-project`: create or change a project's `.mergeward/project.yml` in every member
   repository (and the umbrella) at once, one pull request per repository.
 - `split-ticket`: split a large ticket into parts that can each ship alone.
