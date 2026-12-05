@@ -29,6 +29,15 @@ Leave out `Related:` and `depends-on:` when there are none. When part of the wor
 person's (a purchase, a setting on the host, a text to supply), list it under
 `## Owner's steps (not for the agent)` before the scope.
 
+### Comments and images
+
+The agent is given the description and the comments from the people the repository trusts
+(the owner, members and trusted authors): the newest 20, each whole. On GitHub it is also given
+up to 10 images attached to the description or to those comments: PNG, JPEG, GIF or WebP, 5 MB
+at most each. A long specification, a stylesheet, a decision or a screenshot can therefore go in
+a comment, or be attached to one. Comments from anyone else are left out, and so are images on
+GitLab and Jira. Keep the scope and the acceptance criteria in the description.
+
 ## Spike (a question to answer, no code change)
 
 Title starts with `Spike:` (or is a question ending in `?`). No criteria are required;

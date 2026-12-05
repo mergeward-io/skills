@@ -41,6 +41,13 @@ spike template (title starting `Spike:`; no criteria needed).
 
 - Scope says what is in and what is out.
 - Every acceptance criterion is a `- [ ]` item someone can check, including the tests.
+- The agent is given the ticket's description and the comments from the people the repository
+  trusts (the owner, members, and trusted authors): the newest 20, each whole. On GitHub it is
+  also given up to 10 images attached to the description or to those comments: PNG, JPEG, GIF or
+  WebP, 5 MB at most each. So a long specification, a stylesheet, a decision or a screenshot can
+  go in a comment or be attached there. Comments from anyone else are left out, and so are images
+  on GitLab and Jira. The scope and the acceptance criteria stay in the description, where a
+  reader sees them first. Say so in the draft when a long part is meant to go in a comment.
 - Write each dependency as a line of its own, `depends-on: #n` (several: `depends-on: #n, #m`).
   After creating, also add the platform's own "blocked by" link (step 8). Mergeward reads
   both; the line is what works everywhere.
