@@ -78,13 +78,28 @@ The gate's latest comment is the one whose first line starts with `**Mergeward g
 or the commit's checks in GitLab) says the same thing in one line. Its description starts with
 the headline, and "Shadow:" in front of it in shadow mode.
 
-1. **Hand-over.** If Mergeward's latest comment is the hand-over ("Mergeward tried N times to fix
+1. **A change set that needs a person.** Look for these comments from Mergeward, on the pull
+   request or the ticket, newer than the hand-over:
+   - `**Mergeward: landing this change set stopped at …, so it needs a person.**`
+   - `**Mergeward: … was closed without being merged, so this change set needs a person.**`
+   - the comment saying a member of the set got no pull request
+   - `**Mergeward did not act on this comment: this change set needs a person.**`
+
+   If the newest of them is one of these, say what landed and what did not, as the comment lists
+   them. Say the change set is now the user's to finish: they merge or close its pull requests
+   themselves. Do not offer or post a `/mergeward` comment, and do not ask Mergeward to try again:
+   it does not act on one. Change nothing.
+
+   The exception is the comment saying a pull request "was not merged: its branch conflicts with
+   …, and no runner is to resolve it. Nothing of the change set has landed …". If that is the
+   newest, the set is open again: go on to the next step and offer `/mergeward` as there.
+2. **Hand-over.** If Mergeward's latest comment is the hand-over ("Mergeward tried N times to fix
    this pull request and is handing it to you") and no one has commented after it, summarise in a
    few lines what Mergeward tried and why the pull request still cannot merge. Then offer the two
    ways on: push a fix to the branch, or comment `/mergeward <what to change>` on the pull request
    (for a conflict, `/mergeward Resolve conflicts`). Post a comment only after the user confirms its
    exact text. Otherwise change nothing.
-2. **Otherwise, the gate's comment says which of these holds.** Go through them in order. Edit nothing.
+3. **Otherwise, the gate's comment says which of these holds.** Go through them in order. Edit nothing.
    - **Still being worked on.** A job runs, a check is pending, or the gate's comment names a commit
      other than the head (it has not judged the last commit yet). Say Mergeward is still working on
      the pull request, and that nothing is asked of the user until it has a verdict.
