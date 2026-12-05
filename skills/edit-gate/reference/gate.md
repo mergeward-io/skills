@@ -13,6 +13,7 @@ default. Never write a field that is not in this list.
 | `auto_merge.max_files_changed` | whole number | 10 |
 | `auto_merge.required_checks` | list of check names | `[]` |
 | `auto_merge.require_tests_touched` | `true`, `false` | `true` |
+| `auto_merge.only_paths` | list of globs, at least one; needs a gate that reads it (see below) | left out: any path |
 | `review.model_review` | `required`, `off` | `required` |
 | `review.max_risk` | `low`, `medium`, `high` | `low` |
 | `review.agent` | `claude`, `copilot` | the runner's default agent |
@@ -24,6 +25,13 @@ default. Never write a field that is not in this list.
 | `budget.max_auto_merges_per_day` | whole number | 10 |
 
 `.mergeward/**` is always protected, whatever the file says.
+
+`auto_merge.only_paths`, for example `only_paths: ["docs/**", "*.test.ts"]` under `auto_merge`, names the only paths that may merge without a person: every changed
+file must match one of its globs, and a renamed file must match at both its old and new path.
+Everything else still applies (`always_human`, the limits, the review, the budget). An empty
+list is refused. A gate older than this field refuses the whole file, so every pull request
+would need a person: write it only when the user asks for it, and tell them it needs a
+Mergeward that reads `auto_merge.only_paths`.
 
 ## A first file
 
