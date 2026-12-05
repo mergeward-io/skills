@@ -54,6 +54,7 @@ Apply what the user asked, and nothing else. Then sort the changes into two list
 - raising `auto_merge.max_lines_changed`, `auto_merge.max_files_changed` or
   `budget.max_auto_merges_per_day`
 - removing a name from `auto_merge.required_checks`
+- removing `auto_merge.only_paths`, or adding an entry to it
 - `auto_merge.require_tests_touched: false`
 - `review.model_review: off`
 - raising `review.max_risk`
