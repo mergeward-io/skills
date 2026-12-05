@@ -1,6 +1,6 @@
 ---
 name: edit-gate
-description: Write a first `.mergeward/gate.yml` for a repository, or change an existing one, from what the user wants in plain words. Fills in rules from the repository and flags every change that loosens the gate. Use when setting up or changing Mergeward's gate rules.
+description: Write a first `.mergeward/gate.yml` for a repository, or change an existing one, from what the user wants in plain words, and write plain-English review rules in `.mergeward/review.md` for wishes that are a judgement about the change. Fills in rules from the repository and flags every change that loosens the gate. Use when setting up or changing Mergeward's gate rules.
 ---
 
 # Write or edit the gate rules
@@ -9,7 +9,8 @@ Turn what the user wants ("anything touching billing or migrations needs me", "r
 `test` check", "turn on enforce") into a change to `.mergeward/gate.yml`. Nothing is written
 until the user has seen the full new file and confirmed. The fields, defaults and
 examples are in [the reference](reference/gate.md); write only those fields, since the gate
-rejects any other key.
+rejects any other key. A wish that is a judgement about the change, not a field, goes in
+`.mergeward/review.md` instead (step 4a).
 
 ## 1. Check the tools
 
@@ -73,9 +74,39 @@ earned enforce. Only with the local script (a clone of Mergeward), run `pnpm mer
 instead and read what the gate would have done. Suggest enforce only if the
 results look right, and say so if there are none yet.
 
+## 4a. A judgement about the change: `.mergeward/review.md`
+
+Decide where each wish belongs:
+
+- **A field of `gate.yml`**: something the gate can check mechanically, such as a path, a size,
+  a check or a kind of change. "Anything under `src/billing/` needs me" is
+  `always_human.paths`.
+- **A rule in `.mergeward/review.md`**: something only a reader of the change can judge, such
+  as a kind of change that is risky or something the reviewer should look for. "Anything that
+  changes how invoices are rounded is high risk" is a rule. Do not refuse such a wish because
+  `gate.yml` has no field for it.
+
+Read the current file from the default branch as in step 2
+(`git show origin/<default>:.mergeward/review.md`, never the working copy). If it is there,
+keep every rule the user did not ask to change. Write each rule as a short plain sentence.
+Tell the user:
+
+- A rule can only raise the risk or say the change does not match the ticket, so it can only
+  send more pull requests to a person.
+- Do **not** write a rule that asks to lower the risk, skip the review or approve ("small
+  changes to docs are low risk", "approve changes by the billing team"). Refuse it, and say
+  that such a line would be ignored by the reviewer anyway.
+- The file does nothing when `review.model_review` is `off`. Read the effective value from
+  `gate.yml` on the default branch and warn if it is `off`.
+- Keep the file under 20,000 characters. A longer file is not cut: the review is not run and
+  every pull request needs a person. Count the characters and refuse to write a longer file.
+- On the server, a runner older than 0.4.0 reviews without the file and its verdict does not
+  count, so the pull request needs a person until the runner is updated.
+
 ## 5. Confirm
 
-Show, before writing anything: the **full new file**, a plain-language summary of what
+Show, before writing anything: the **full new file** (each of `gate.yml` and `review.md`
+that changes), a plain-language summary of what
 changes, and the loosening changes as their own list, each with a question. Do not write
 anything until the user has confirmed each loosening change on its own; a loosening change
 they do not confirm is left out. Apply their edits and show it again.
@@ -87,9 +118,10 @@ Check the file against the reference's rules before showing it (only known field
 
 - Create a branch from the default branch, for example `mergeward/gate-rules`. Never commit
   or push to the default branch.
-- Write `.mergeward/gate.yml`, commit, push the branch, and open one pull request:
+- Write `.mergeward/gate.yml` and, if it changes, `.mergeward/review.md` on the same branch,
+  commit, push the branch, and open one pull request:
   `gh pr create --title "<title>" --body-file <file>` or
   `glab mr create --title "<title>" --description "$(cat <file>)"`.
 - Put the summary and the loosening changes in the description.
 - Tell the user that this pull request always needs a person to merge it, because
-  `.mergeward/**` is protected and Mergeward never merges it on its own. Report the URL.
+  `.mergeward/**` (both files) is protected and Mergeward never merges it on its own. Report the URL.
