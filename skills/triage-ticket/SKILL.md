@@ -1,6 +1,6 @@
 ---
 name: triage-ticket
-description: Triage a ticket Mergeward sent back (mergeward:needs-info or mergeward:failed), answered (mergeward:answered), is holding for another ticket (mergeward:waiting) or whose pull request it handed to a person. Reads Mergeward's comment, explains what is missing, what failed or what it waits for, helps fix the description and puts the ready label back, or posts a /mergeward comment, after the user confirms.
+description: Triage a ticket Mergeward sent back (mergeward:needs-info or mergeward:failed), answered (mergeward:answered), is holding for another ticket (mergeward:waiting) or whose pull request is open (mergeward:pr-open): still being worked on, left for a person, waiting to merge, or in shadow mode. Reads Mergeward's comment, explains what is missing, what failed, what it waits for or what the pull request needs, helps fix the description and puts the ready label back, or posts a /mergeward comment, after the user confirms.
 ---
 
 # Triage a ticket Mergeward sent back
@@ -15,7 +15,7 @@ Look at the labels:
 
 - `mergeward:needs-info`: go to "Needs info".
 - `mergeward:failed`: go to "Failed".
-- `mergeward:pr-open`: go to "Handed to a person".
+- `mergeward:pr-open`: go to "Pull request open".
 - `mergeward:answered`: go to "Answered".
 - `mergeward:waiting`: go to "Waiting".
 - Anything else (running, merged, or no Mergeward label): say which state the ticket is in
@@ -65,19 +65,45 @@ When you change a ticket that exists, put each change's reason in the comment yo
      edit the description with the user, as in "Needs info".
 3. Offer to add the ready label.
 
-## Handed to a person
+## Pull request open
 
-A ticket whose pull request Mergeward gave up fixing keeps `mergeward:pr-open`, so its labels look
-fine. Find its pull request (linked from the ticket or Mergeward's comments) and read the pull
-request's comments (`gh pr view <n> --comments` or `glab mr view <n> --comments`).
+A ticket with `mergeward:pr-open` has a pull request, which keeps the label while it is open, so
+the labels look fine whatever the pull request is doing. Find it (linked from the ticket or
+Mergeward's comments). Read its comments (`gh pr view <n> --comments` or `glab mr view <n> --comments`),
+its head commit (`gh pr view <n> --json headRefOid` or `glab mr view <n>`), and its checks
+(`gh pr checks <n>` or `glab ci status`).
 
-1. If Mergeward's latest comment there is not the hand-over ("Mergeward tried N times to fix this
-   pull request and is handing it to you"), or someone commented after it, say the pull request is
-   in progress and stop. Edit nothing.
-2. Otherwise summarise in a few lines what Mergeward tried and why the pull request still cannot merge.
-3. Offer the two ways on: push a fix to the branch, or comment `/mergeward <what to change>` on the
-   pull request (for a conflict, `/mergeward Resolve conflicts`).
-4. Post a comment only after the user confirms its exact text. Otherwise change nothing.
+The gate's latest comment is the one whose first line starts with `**Mergeward gate (`. Its
+`mergeward/gate` status on the head commit (`gh api repos/<owner>/<repo>/commits/<sha>/statuses`,
+or the commit's checks in GitLab) says the same thing in one line. Its description starts with
+the headline, and "Shadow:" in front of it in shadow mode.
+
+1. **Hand-over.** If Mergeward's latest comment is the hand-over ("Mergeward tried N times to fix
+   this pull request and is handing it to you") and no one has commented after it, summarise in a
+   few lines what Mergeward tried and why the pull request still cannot merge. Then offer the two
+   ways on: push a fix to the branch, or comment `/mergeward <what to change>` on the pull request
+   (for a conflict, `/mergeward Resolve conflicts`). Post a comment only after the user confirms its
+   exact text. Otherwise change nothing.
+2. **Otherwise, the gate's comment says which of these holds.** Go through them in order. Edit nothing.
+   - **Still being worked on.** A job runs, a check is pending, or the gate's comment names a commit
+     other than the head (it has not judged the last commit yet). Say Mergeward is still working on
+     the pull request, and that nothing is asked of the user until it has a verdict.
+   - **Left for a person.** The first line is `**Mergeward gate (enforce mode): needs a human**`, or
+     `**Mergeward gate (enforce mode): the change set needs a human**` for pull requests judged
+     together. Summarise the steps that did not pass and the lines under "Why it needs a human", if
+     there are any. Say nothing more happens until a person reviews and merges the pull request, or
+     changes it. Offer to help the user see what to change, but do not ask Mergeward to try again.
+   - **Waiting to merge.** The first line ends `eligible, but not merged`, and the last line is
+     `Not merged: Waiting: …`. Quote the wait and until when, as written (for example merge hours,
+     a dated freeze, or the daily auto-merge budget). Say the pull request needs nothing from the
+     user: Mergeward merges it on its own once the wait ends, if its last commit has not changed.
+   - **Shadow mode.** The first line is `**Mergeward gate (shadow mode): would auto-merge**`, or
+     `**Mergeward gate (shadow mode): needs a human**` (or `… the change set needs a human`), and a
+     line says "Shadow mode records the decision and merges nothing". Say Mergeward will not merge
+     it either way: a person needs to review and merge it. For a `needs a human` verdict,
+     summarise the reasons in a few lines, as for "Left for a person".
+   - **Anything else.** Quote the first and last lines of the gate's comment as written, and ask the user
+     what they make of it. Do not guess.
 
 ## Answered
 
