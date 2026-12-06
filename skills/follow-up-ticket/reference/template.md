@@ -14,6 +14,7 @@ Follow-up to #123: what the reviewer pointed out and why it can wait, in one or 
 - What is in.
 - What is out.
 - Comment: https://github.com/owner/repo/pull/123#discussion_r1 (`src/upload.ts`, line 42), by the reviewer.
+- The comment's words, quoted: > What the reviewer wrote.
 
 ## Acceptance criteria
 

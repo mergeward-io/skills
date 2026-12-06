@@ -32,7 +32,8 @@ person's (a purchase, a setting on the host, a text to supply), list it under
 ### Comments and images
 
 The agent is given the description and the comments from the people the repository trusts
-(the owner, members and trusted authors): the newest 20, each whole. On GitHub it is also given
+(the owner, members and trusted authors): the newest 20. A comment is cut at 65,536 characters, and all of them together stay under
+200,000 characters, the oldest left out first. On GitHub it is also given
 up to 10 images attached to the description or to those comments: PNG, JPEG, GIF or WebP, 5 MB
 at most each. A long specification, a stylesheet, a decision or a screenshot can therefore go in
 a comment, or be attached to one. Comments from anyone else are left out, and so are images on
@@ -82,13 +83,15 @@ whole group to run. Mergeward tracks the umbrella only once its author is the ow
 member, or it is assigned to one. It then reads each
 `- [ ] #n` item (or `owner/repo#n` in another repository) as a subtask and keeps a status block
 at the end of the description, between `<!-- mergeward:umbrella:start -->` and
-`<!-- mergeward:umbrella:end -->`. Everything else in the description is free text, so a
+`<!-- mergeward:umbrella:end -->`. It takes the first ticket named anywhere in a checklist item,
+so `- [ ] Fix the regression from #98` makes #98 a subtask. The description therefore holds no
+other `- [ ]` item that names a ticket. The rest of the description is free text, so a
 ticket put off until later is named in a sentence, not as a checklist item. Leave out
 `Related:` when there is nothing to link.
 
 ## Agent and runner labels, and the repos line
 
-- `agent:<name>` makes Mergeward use that coding agent for the ticket.
+- `agent:<name>` makes Mergeward use that coding agent for the ticket. The only names it runs are `agent:claude` and `agent:copilot`; any other name gets a question back instead of a job.
 - `runner:<way>` makes Mergeward run the ticket in that way (for example on GitHub Actions).
 
 Add one only when the user asks for it and the repository has the label; ask before creating
@@ -147,6 +150,6 @@ reads it the same way as the line: the ticket waits until #12 is merged or close
     -f target_project_id=<project id> -f target_issue_iid=12 -f link_type=is_blocked_by
   ```
 
-Only link tickets of the same repository: Mergeward ignores a blocker in another one. When
+Only link tickets of the same repository: Mergeward ignores a blocker in another one in the link. A `depends-on:` line holds only tickets of this repository too: it reads the number after `#` and drops the repository before it, so `depends-on: acme/api#12` would wait for this repository's #12. Name a ticket of another repository in a sentence instead. When
 adding a dependency to a ticket that already exists, change its `depends-on:` line and add
 the link, so the two agree.

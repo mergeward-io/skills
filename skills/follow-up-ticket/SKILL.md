@@ -40,9 +40,10 @@ and the author. Look at the code the comment is about before drafting.
   instead, with a title that starts with `Spike:`, as in [the template](reference/template.md).
 - The body has a scope, at least one `- [ ]` acceptance criterion that can be checked,
   including tests, and a `Related:` line that links the pull request, for example
-  `Related: #123` (the pull request or merge request number; write the full URL if it is in
-  another repository). Quote the comment's URL, file and line under the scope so the
-  reader can find it.
+  `Related: #123` (the pull request number; on GitLab a merge request is `!123`, since `#123` there is an
+  issue; write the full URL if it is in another repository). Quote the comment's URL, file and
+  line under the scope, and its words too: the agent that runs the ticket is given the
+  description, not the comment behind an address.
 - Only criteria the comment supports. Do not invent requirements; put doubts in the open
   questions you show the user instead.
 - If it must wait for another ticket, add a line of its own, `depends-on: #<n>`.
