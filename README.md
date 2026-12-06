@@ -68,7 +68,9 @@ without Mergeward's version stamp, so Mergeward cannot tell an APM install's ver
 
 ## Changing a skill
 
-`npm test` checks the frontmatter of every skill, the relative links in each `SKILL.md`, and that `package.json`,
+`npm test` runs the tests of its own checks, then checks the frontmatter of every skill, that the
+relative links in each `SKILL.md` point to a file inside the skill and, when they name a `#anchor`, to a
+heading of that file, that the skills listed in this README are the folders under `skills/`, and that `package.json`,
 `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` agree. Bump the version in
 both `package.json` and `.claude-plugin/plugin.json` in every change to a skill (CI fails a pull
 request that does not): Mergeward stamps it into each copy it installs and reports older copies

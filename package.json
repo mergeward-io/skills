@@ -1,6 +1,6 @@
 {
   "name": "@mergeward/skills",
-  "version": "0.0.24",
+  "version": "0.0.25",
   "description": "Agent skills for working on a project Mergeward watches",
   "license": "Apache-2.0",
   "repository": {
@@ -16,6 +16,6 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node scripts/check.mjs"
+    "test": "node --test scripts/*.test.mjs && node scripts/check.mjs"
   }
 }

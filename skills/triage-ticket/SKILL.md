@@ -18,6 +18,8 @@ Look at the labels:
 - `mergeward:pr-open`: go to "Pull request open".
 - `mergeward:answered`: go to "Answered".
 - `mergeward:waiting`: go to "Waiting".
+- `mergeward:running` with a latest comment starting "Mergeward paused this ticket": go to
+  "Paused".
 - Anything else (running, merged, or no Mergeward label): say which state the ticket is in
   and stop. Edit nothing, add no label.
 
@@ -58,8 +60,8 @@ When you change a ticket that exists, put each change's reason in the comment yo
 
 1. Summarise Mergeward's failure comment in a few lines: what it tried and what went wrong.
 2. Say whether retrying as is makes sense:
-   - Retry as is when the cause is outside the ticket: a runner or network problem, a usage limit
-     that has reset, a flaky check.
+   - Retry as is when the cause is outside the ticket: a runner or network problem, a flaky check. (A usage limit is not a
+     failure: see "Paused".)
    - Change the ticket first when the cause is in it: unclear scope, criteria that cannot be met,
      a change too big for one run, or the same failure twice. Say what to change. Offer to
      edit the description with the user, as in "Needs info".
@@ -154,14 +156,12 @@ the headline, and "Shadow:" in front of it in shadow mode.
      with `Not merged: Waiting: …` (it begins with the commit and the rules, as in "Commit `abc1234`, rules `…`."). Quote the wait and until when, as written (for example merge hours,
      a dated freeze, or the daily auto-merge budget). Say the pull request needs nothing from the
      user: Mergeward merges it on its own once the wait ends, if its last commit has not changed.
-     The same comment can end `Not merged: ` with no "Waiting:", for one of three other waits. Match
+     The same comment can end `Not merged: ` with no "Waiting:", for one of two other waits. Match
      them by their words, say what each waits for, and say the user need do nothing: Mergeward goes
      on by itself.
      - `#N is merging into <branch> first. This pull request waits its turn: …`: another pull
        request on the branch merges first (one auto-merge at a time, oldest verdict first). This one
        goes after it.
-     - `The post-merge watch of #N on <branch> is still open. This pull request merges once it passes, …`:
-       it waits for the watch of the earlier merge to pass.
      - `Waiting for the host to merge <branch> into the branch; the gate judges the new commit once its
        checks have run.`: the branch is being brought up to date; the gate judges the new commit
        once its checks have run.
@@ -171,10 +171,15 @@ the headline, and "Shadow:" in front of it in shadow mode.
      their checks have run, and the landing carries on only if it again says they may merge. Say
      the user need do nothing.
    - **Shadow mode.** The first line is `**Mergeward gate (shadow mode): would auto-merge**`, or
-     `**Mergeward gate (shadow mode): needs a human**` (or `… the change set needs a human`), and a
+     `**Mergeward gate (shadow mode): needs a human**` or `… the change set would auto-merge` (or `… the change set needs a human`), and a
      line says "Shadow mode records the decision and merges nothing". Say Mergeward will not merge
      it either way: a person needs to review and merge it. For a `needs a human` verdict,
      summarise the reasons in a few lines, as for "Left for a person".
+   - **Merged or on its way, nothing asked of the user.** The first line ends `auto-merged`,
+     `auto-merges in its turn` or, for pull requests judged together, `the change set lands in
+     order`: Mergeward merges it, or has, by itself. In shadow mode, `the change set would
+     auto-merge` is the same verdict without the merge, as under "Shadow mode". Say the user
+     need do nothing.
    - **Anything else.** Quote the first and last lines of the gate's comment as written, and ask the user
      what they make of it. Do not guess.
 
@@ -183,18 +188,31 @@ the headline, and "Shadow:" in front of it in shadow mode.
 Mergeward answered the ticket instead of changing code. The answer is in its comment.
 
 1. Summarise the answer in a few lines and point to the comment.
-2. Say that a reply starting `/mergeward` on the ticket follows it up. Offer to draft one.
+2. Say that a reply starting `/mergeward` on the ticket follows it up. Offer to draft one. Say what
+   limits a reply: Mergeward acts only on a reply from the owner, a member or a trusted author; a
+   reply on a pull request is cut at 4,000 characters; and at most 20 replies are taken.
 3. Post the comment only after the user confirms its exact text. Otherwise change nothing.
 
 ## Waiting
 
-Mergeward holds the ticket until another one is done.
+Mergeward holds the ticket until another one is done. Either the ticket declares the dependency
+(`depends-on:` line or a "blocked by" link), or Mergeward planned the tickets that were ready and
+put this one after another: its comment then starts "Mergeward planned this ticket with the other
+tickets that were ready" and says "It starts once #n is merged, so it builds on top".
 
 1. Name the ticket Mergeward's comment says it waits for.
-2. Say the ticket starts on its own once that one is merged or closed, and that adding the
-   ready label starts it now.
+2. Say the ticket starts on its own once that one is merged or closed (for a planned wait, merged),
+   and that adding the ready label starts it now. A declared dependency also stops by removing the
+   `depends-on` line from the description or the "blocked by" link.
 3. Offer to add the ready label. Only after a clear yes, add it (see the note on trust at the
    end). Otherwise change nothing.
+
+## Paused
+
+A job held by a usage limit has not failed. The ticket keeps `mergeward:running` and Mergeward
+comments "Mergeward paused this ticket: …". Quote it. It says the ticket starts again by itself
+when the limit allows, or that **Retry** on the ticket's page starts it now. Change nothing: do not
+add the ready label or edit the ticket.
 
 ## Put the ready label back
 
@@ -202,4 +220,4 @@ Ask the user to confirm. Only after a clear yes, add the ready label and remove
 `mergeward:needs-info` or `mergeward:failed`. If the user says no or does not answer, leave the
 labels as they are.
 
-A ready ticket starts only when its author or an assignee is someone the repository trusts, so assign it when someone else or Mergeward wrote it.
+A ready ticket starts only when its author is the owner or an allowed author, or it is assigned to the owner or a member, so assign it when someone else or Mergeward wrote it. A member's own ticket starts once it is assigned to the owner or a member.

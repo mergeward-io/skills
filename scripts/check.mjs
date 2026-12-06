@@ -2,7 +2,7 @@
 //
 // - every directory under skills/ has a SKILL.md whose frontmatter parses, uses only fields
 //   Claude Code reads, names the directory and has a description;
-// - every relative link in a SKILL.md points to a file inside that skill;
+// - every relative link in a SKILL.md points to a file inside that skill, and its #anchor, if any, is a heading of that file;
 // - the README's list of skills and the directories under skills/ are the same;
 // - package.json, .claude-plugin/plugin.json and .claude-plugin/marketplace.json agree.
 //
@@ -11,6 +11,7 @@
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
+import { headingAnchors, relativeLinks } from "./links.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const SKILLS_DIR = join(root, "skills");
@@ -48,17 +49,6 @@ function unquote(value) {
   return m ? m[2] : value;
 }
 
-/** Relative file targets of Markdown links (no URLs, anchors or absolute paths). */
-function linkedFiles(body) {
-  const out = [];
-  for (const m of body.matchAll(/\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
-    const target = m[1].split("#")[0];
-    if (target === "" || /^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith("/")) continue;
-    out.push(target);
-  }
-  return out;
-}
-
 const json = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
 const problems = [];
 
@@ -81,10 +71,12 @@ for (const name of names) {
   }
   if (parsed.fields.name !== name) problems.push(`${name}: name is ${JSON.stringify(parsed.fields.name)}, not the directory name`);
   if (typeof parsed.fields.description !== "string" || parsed.fields.description === "") problems.push(`${name}: description is missing`);
-  for (const target of linkedFiles(parsed.body)) {
-    const path = resolve(skillDir, target);
+  for (const { file: target, anchor } of relativeLinks(parsed.body)) {
+    const path = target === "" ? file : resolve(skillDir, target);
     if (!path.startsWith(skillDir + sep) || !existsSync(path) || !statSync(path).isFile()) {
       problems.push(`${name}: links to ${target}, which does not exist in the skill`);
+    } else if (anchor !== "" && path.endsWith(".md") && !headingAnchors(readFileSync(path, "utf8")).includes(anchor.toLowerCase())) {
+      problems.push(`${name}: links to ${target}#${anchor}, but ${target === "" ? "SKILL.md" : target} has no such heading`);
     }
   }
 }

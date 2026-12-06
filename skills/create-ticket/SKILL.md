@@ -113,9 +113,10 @@ outcome of a spike, a list agreed in conversation):
 - The umbrella gets the `umbrella` label and no `model:` label. With the backend Mergeward never runs it, even
   with the ready label (the local script does not read the label and would run it), so the user can mark a whole milestone ready with the umbrella in it.
   It tracks the tickets in its checklist (status, pull requests, cost) only once someone the
-  repository trusts vouches for the umbrella, as for a ticket: its author is the owner, a
-  member or one of the repository's allowed authors (on GitLab and Jira, also Mergeward's own
-  user), or it is assigned to one of them. So assign an umbrella that someone else wrote.
+  repository trusts vouches for the umbrella, as for a ticket: its author is the owner or one of
+  the repository's allowed authors (on GitLab and Jira, also Mergeward's own user), or it is
+  assigned to the owner or a member. A member's own umbrella therefore needs an assignment, and
+  assigning an allowed author vouches for nothing. So assign an umbrella that someone else wrote.
   The ready label on an umbrella makes every ticket in its checklist that has not started
   ready, once; taking the label off afterwards does not undo that. So add it to an umbrella
   only when the user asks for the whole group to run.
@@ -142,7 +143,7 @@ milestone and issue type where used, and whether it will carry the ready label (
 For more than a few tickets, write the full drafts to a file the user can open and show a table
 of titles, labels and dependencies in the conversation. For several tickets, show every one
 and the umbrella. Do not create anything until the user answers; offer the choices from "Reason and confidence". Add the ready label (named
-`ready` unless the user says the repository uses another) only if the user asks for it. A ready ticket starts only when its author or an assignee is someone the repository trusts, so assign it when someone else or Mergeward wrote it.
+`ready` unless the user says the repository uses another) only if the user asks for it. A ready ticket starts only when its author is the owner or an allowed author, or it is assigned to the owner or a member, so assign it when someone else or Mergeward wrote it. A member's own ticket starts once it is assigned to the owner or a member.
 
 ## 8. Create
 

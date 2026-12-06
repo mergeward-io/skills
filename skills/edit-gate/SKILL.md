@@ -54,7 +54,8 @@ Apply what the user asked, and nothing else. Then sort the changes into two list
 - removing an `always_human.paths` entry or an `always_human.changes` type
 - raising `auto_merge.max_lines_changed`, `auto_merge.max_files_changed` or
   `budget.max_auto_merges_per_day`
-- removing a name from `auto_merge.required_checks`
+- removing a name from `auto_merge.required_checks`, except the last one (see below)
+- adding the first name to an empty `auto_merge.required_checks`
 - removing `auto_merge.only_paths`, or adding an entry to it
 - `auto_merge.require_tests_touched: false`
 - `review.model_review: off`
@@ -62,13 +63,19 @@ Apply what the user asked, and nothing else. Then sort the changes into two list
 - changing `review.agent` (another model judges the risk)
 - `mode: enforce`
 
-**Tightens or neutral**: everything else (adding a path, lowering a limit, adding a check).
+**Tightens or neutral**: everything else (adding a path, lowering a limit, adding a check to a list
+that already has names, removing the last name of `auto_merge.required_checks`).
+
+An empty `required_checks` is not "no checks": every check on the commit must then pass, and there
+must be at least one. So adding the first name loosens (other failing checks stop counting), and
+removing the last one tightens.
 
 `post_merge.health_url` is optional for enforce: offer it, and say that without it only
 deployments are watched. The file alone does not switch enforce on: the repository's owner
 also presses **Switch on enforce** on its page of the dashboard (or passes `--enforce` to the
-local script). Until then the gate says the rules say enforce but enforce has not been
-unlocked for the repository. Tell the user so whenever a change sets `mode: enforce`. Before suggesting enforce, point to the repository's page on the Mergeward
+local script). Until then the server's gate says "the rules say enforce but enforce is not switched on for this
+repository in Mergeward", and the local script says "the rules say enforce but Mergeward was
+started without --enforce". Tell the user so whenever a change sets `mode: enforce`. Before suggesting enforce, point to the repository's page on the Mergeward
 dashboard: it shows how often the gate matched what people did and says when the repository has
 earned enforce. Only with the local script (a clone of Mergeward), run `pnpm mergeward report`
 instead and read what the gate would have done. Suggest enforce only if the

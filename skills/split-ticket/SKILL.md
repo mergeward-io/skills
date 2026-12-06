@@ -76,7 +76,7 @@ Show, before anything is created: the parts in order with their full bodies and 
 dependencies between them, each with its reason and confidence, a table mapping each original criterion to its part (or to
 "dropped"), and the estimated size against the limits. Do not create anything until the user
 answers; offer the choices from "Reason and confidence". Apply their changes and show it again. Do not add a `ready` label to any part
-unless the user says so. A ready ticket starts only when its author or an assignee is someone the repository trusts, so assign it when someone else or Mergeward wrote it.
+unless the user says so. A ready ticket starts only when its author is the owner or an allowed author, or it is assigned to the owner or a member, so assign it when someone else or Mergeward wrote it. A member's own ticket starts once it is assigned to the owner or a member.
 
 ## 5. Create
 
