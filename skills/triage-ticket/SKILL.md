@@ -1,6 +1,6 @@
 ---
 name: triage-ticket
-description: Triage a ticket Mergeward sent back (mergeward:needs-info or mergeward:failed), answered (mergeward:answered), is holding for another ticket (mergeward:waiting) or whose pull request is open (mergeward:pr-open): still being worked on, left for a person, waiting to merge, or in shadow mode. Reads Mergeward's comment, explains what is missing, what failed, what it waits for or what the pull request needs, helps fix the description and puts the ready label back, or posts a /mergeward comment, after the user confirms.
+description: Triage a ticket Mergeward sent back (mergeward:needs-info or mergeward:failed), answered (mergeward:answered), is holding for another ticket (mergeward:waiting) or whose pull request is open (mergeward:pr-open): still being worked on, left for a person, waiting to merge, waiting for the user's reply to a question Mergeward asked on it, or in shadow mode. Reads Mergeward's comment, explains what is missing, what failed, what it waits for or what the pull request needs, helps fix the description and puts the ready label back, or posts a /mergeward comment, after the user confirms.
 ---
 
 # Triage a ticket Mergeward sent back
@@ -108,7 +108,23 @@ the headline, and "Shadow:" in front of it in shadow mode.
    ways on: push a fix to the branch, or comment `/mergeward <what to change>` on the pull request
    (for a conflict, `/mergeward Resolve conflicts`). Post a comment only after the user confirms its
    exact text. Otherwise change nothing.
-3. **Otherwise, the gate's comment says which of these holds.** Go through them in order. Edit nothing.
+3. **Mergeward asked a question on the pull request.** If Mergeward's newest comment on the pull
+   request starts `Mergeward needs your input before it changes this pull request:` and no comment
+   starting `/mergeward` is newer than it, Mergeward is waiting for a reply, whatever the gate's
+   comment says: it still says what it said of the same commit, so do not read it as "left for a
+   person", "shadow mode" or "still being worked on". Do not read the gate's comment.
+   - Quote Mergeward's questions as they are written, and ask the user them one at a time, in plain
+     words, as in "Needs info". Do not invent answers.
+   - Say the pull request does not move until someone replies on it with `/mergeward <the reply>`.
+     The dashboard shows the ticket as "Needs you" with "Reply on the pull request". Never suggest
+     adding the ready label again or editing the ticket: neither answers the question.
+   - Say a reply that adds nothing ("Try again") gets the same question back. When Mergeward says it
+     cannot reproduce a failing check, the reply names the check and what fails in it. When the check
+     fails only once the base branch is merged in, the reply asks Mergeward to merge the base branch
+     first.
+   - Offer to draft the reply. Post it (`gh pr comment` or `glab mr note`) only after the user
+     confirms its exact text. Otherwise change nothing.
+4. **Otherwise, the gate's comment says which of these holds.** Go through them in order. Edit nothing.
    - **Still being worked on.** A job runs, a check is pending, or the gate's comment names a commit
      other than the head (it has not judged the last commit yet). Say Mergeward is still working on
      the pull request, and that nothing is asked of the user until it has a verdict.
