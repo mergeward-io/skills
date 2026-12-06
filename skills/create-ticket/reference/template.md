@@ -79,8 +79,8 @@ Give it the `umbrella` label and no `model:` label. Without the label Mergeward 
 task list as acceptance criteria; with it, the umbrella is never run, even when it carries the
 ready label. But that label marks every ticket in the checklist that has not started as
 ready, once, and removing it does not undo that: add it only when the user asks for the
-whole group to run. Mergeward tracks the umbrella only once its author is the owner or a
-member, or it is assigned to one. It then reads each
+whole group to run. Mergeward tracks the umbrella only once its author is the owner, a member or one of the
+repository's allowed authors (on GitLab and Jira, also Mergeward's own user), or it is assigned to one of them. It then reads each
 `- [ ] #n` item (or `owner/repo#n` in another repository) as a subtask and keeps a status block
 at the end of the description, between `<!-- mergeward:umbrella:start -->` and
 `<!-- mergeward:umbrella:end -->`. It takes the first ticket named anywhere in a checklist item,

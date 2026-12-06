@@ -27,14 +27,8 @@ Related: #123
 ## Model labels
 
 The ticket gets one `model:` label from those the repository has. Match the repository's recent
-tickets first. Otherwise, from the smallest model to the largest the repository has:
-
-| Work | Pick |
-| --- | --- |
-| Docs, copy, renames, config, a one-file change with no new logic | The smallest (for example `model:haiku`) |
-| A contained feature or fix in one area, with its tests | A middle one (for example `model:sonnet`) |
-| Several modules; schema migrations; auth, security, payments, concurrency | A large one (for example `model:opus`) |
-| A spike, or the hardest cross-cutting change | The largest the repository has (for example `model:fable`) |
+tickets first. Otherwise pick by size and risk from the table under "Model labels" in the
+`create-ticket` skill's `reference/template.md`; a spike takes the largest model.
 
 ## A question for a spike
 

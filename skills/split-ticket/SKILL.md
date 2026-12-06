@@ -86,7 +86,7 @@ write each body to a temporary file, then
 `glab issue create --title "<title>" --description "$(cat <file>)" --label "<model label>"`. Write the number the
 CLI prints into later parts as `depends-on: #n`. Before creating, check each body against
 the rules in the templates (a scope, at least one `- [ ]` criterion, a title that is not a
-question). Stop and report if a create fails; do not retry blindly or create duplicates.
+question; a part that is a spike has `## Questions` and no criteria). Stop and report if a create fails; do not retry blindly or create duplicates.
 
 After creating a part with a `depends-on: #m` line, also add the platform's native link from
 it (`#n`) to `#m`. Mergeward reads both the same way. The GitHub API takes the blocker's id,

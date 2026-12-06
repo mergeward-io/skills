@@ -75,7 +75,7 @@ When you change a ticket that exists, put each change's reason in the comment yo
        unfinished work. A retry carries on in each repository listed and starts from scratch in the
        others. To start over in one repository, the user deletes its branch there before retrying;
        the retry then starts from scratch in that repository only.
-     - "A retry starts from scratch." (or no such paragraph): a retry starts again from an empty
+     - No such paragraph: nothing unfinished was kept, so a retry starts again from an empty
        checkout, so retrying as is will likely time out again. Splitting the ticket (the
        `split-ticket` skill) or raising the agent time limit, as the comment says, is the way on.
 3. Offer to add the ready label.
@@ -150,8 +150,8 @@ the headline, and "Shadow:" in front of it in shadow mode.
      together. Summarise the steps that did not pass and the lines under "Why it needs a human", if
      there are any. Say nothing more happens until a person reviews and merges the pull request, or
      changes it. Offer to help the user see what to change, but do not ask Mergeward to try again.
-   - **Waiting to merge.** The first line ends `eligible, but not merged`, and the last line is
-     `Not merged: Waiting: …`. Quote the wait and until when, as written (for example merge hours,
+   - **Waiting to merge.** The first line ends `eligible, but not merged`, and the last line ends
+     with `Not merged: Waiting: …` (it begins with the commit and the rules, as in "Commit `abc1234`, rules `…`."). Quote the wait and until when, as written (for example merge hours,
      a dated freeze, or the daily auto-merge budget). Say the pull request needs nothing from the
      user: Mergeward merges it on its own once the wait ends, if its last commit has not changed.
      The same comment can end `Not merged: ` with no "Waiting:", for one of three other waits. Match
