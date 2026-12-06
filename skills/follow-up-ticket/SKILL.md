@@ -48,7 +48,7 @@ and the author. Look at the code the comment is about before drafting.
   questions you show the user instead.
 - If it must wait for another ticket, add a line of its own, `depends-on: #<n>`.
 - Pick labels only from `gh label list` or `glab label list`. Never add a `ready` label
-  unless the user says so; if they do, add: A ready ticket starts only when its author or an assignee is someone the repository trusts, so assign it when someone else or Mergeward wrote it.
+  unless the user says so; if they do, add it. A ready ticket starts only when its author or an assignee is someone the repository trusts, so assign it when someone else or Mergeward wrote it.
 - Give the ticket a `model:` label, without waiting to be asked, with a one-line reason. Match
   the repository's recent tickets first; otherwise pick by size and risk, as in
   [the template](reference/template.md#model-labels). Leave it out only when the repository has
@@ -62,8 +62,9 @@ to file it, stop: nothing was created.
 
 ## 5. Create
 
-Before creating, check the body against the rules in the template (a scope, at least one
-`- [ ]` criterion, a title that is not a question unless it is a spike). Write the body to a
+Before creating, check the body against the rules in the template (a scope; at least one
+`- [ ]` criterion and a title that is not a question, unless it is a spike, which has `## Questions`
+and no criteria). Write the body to a
 temporary file, then `gh issue create --title "<title>" --body-file <file>` or
 `glab issue create --title "<title>" --description "$(cat <file>)"`, with `--label` for the
 confirmed labels. Stop and report if the create fails; do not retry blindly or create
@@ -83,6 +84,9 @@ on: the `depends-on:` line already makes Mergeward wait (with the backend; the l
 
 ## 6. Link back
 
-Reply on the comment's thread with the new ticket, for example "Tracked in #<n>":
-`gh pr comment <pr> --body-file <file>` or `glab mr note <mr> --message "$(cat <file>)"`.
+Reply on the comment's thread with the new ticket, for example "Tracked in #<n>". For a
+conversation comment, post a new comment: `gh pr comment <pr> --body-file <file>` or
+`glab mr note <mr> --message "$(cat <file>)"`. For a review comment, reply in its thread:
+`gh api -X POST repos/{owner}/{repo}/pulls/<pr>/comments/<id>/replies -F body=@<file>`; for a GitLab
+discussion, `glab api -X POST projects/:id/merge_requests/<mr>/discussions/<id>/notes -f body="$(cat <file>)"`.
 Do not resolve the thread, close anything or edit the pull request. Report the ticket URL.

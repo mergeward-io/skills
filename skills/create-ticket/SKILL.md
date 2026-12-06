@@ -113,8 +113,9 @@ outcome of a spike, a list agreed in conversation):
 - The umbrella gets the `umbrella` label and no `model:` label. With the backend Mergeward never runs it, even
   with the ready label (the local script does not read the label and would run it), so the user can mark a whole milestone ready with the umbrella in it.
   It tracks the tickets in its checklist (status, pull requests, cost) only once someone the
-  repository trusts vouches for the umbrella, as for a ticket: its author is the owner or a
-  member, or it is assigned to one. So assign an umbrella that someone else or Mergeward wrote.
+  repository trusts vouches for the umbrella, as for a ticket: its author is the owner, a
+  member or one of the repository's allowed authors (on GitLab and Jira, also Mergeward's own
+  user), or it is assigned to one of them. So assign an umbrella that someone else wrote.
   The ready label on an umbrella makes every ticket in its checklist that has not started
   ready, once; taking the label off afterwards does not undo that. So add it to an umbrella
   only when the user asks for the whole group to run.

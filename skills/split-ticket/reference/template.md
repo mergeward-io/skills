@@ -59,11 +59,6 @@ Leave out the "Dropped" list when nothing was dropped.
 ## Model labels
 
 Each part gets one `model:` label from those the repository has. Match the repository's recent
-tickets first. Otherwise, from the smallest model to the largest the repository has:
+tickets first. Otherwise pick by size and risk from the table under "Model labels" in the
+`create-ticket` skill's `reference/template.md`.
 
-| Work in the part | Pick |
-| --- | --- |
-| Docs, copy, renames, config, a one-file change with no new logic | The smallest (for example `model:haiku`) |
-| A contained feature or fix in one area, with its tests | A middle one (for example `model:sonnet`) |
-| Several modules; schema migrations; auth, security, payments, concurrency | A large one (for example `model:opus`) |
-| The hardest cross-cutting change | The largest the repository has (for example `model:fable`) |
