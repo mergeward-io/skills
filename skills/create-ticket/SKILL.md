@@ -56,7 +56,8 @@ spike template (title starting `Spike:`; no criteria needed).
 - Scope says what is in and what is out.
 - Every acceptance criterion is a `- [ ]` item someone can check, including the tests.
 - The agent is given the ticket's description and the comments from the people the repository
-  trusts (the owner, members, and trusted authors): the newest 20, each whole. On GitHub it is
+  trusts (the owner, members, and trusted authors): the newest 20. A comment is cut at 65,536 characters, and all of them together stay under
+  200,000 characters, the oldest left out first. On GitHub it is
   also given up to 10 images attached to the description or to those comments: PNG, JPEG, GIF or
   WebP, 5 MB at most each. So a long specification, a stylesheet, a decision or a screenshot can
   go in a comment or be attached there. Comments from anyone else are left out, and so are images
@@ -84,7 +85,8 @@ without an answer.
 
 ## Agent, way to run and repositories
 
-- An `agent:<name>` label picks the coding agent for the ticket; a `runner:<way>` label picks the
+- An `agent:<name>` label picks the coding agent for the ticket; the only names Mergeward runs
+  are `agent:claude` and `agent:copilot`, and any other name gets a question back instead of a job; a `runner:<way>` label picks the
   way to run it (for example on GitHub Actions). Add one only when the user asks for an agent
   or a way to run, and only when the repository has that label (`gh label list`). If it does not,
   ask before creating it, as for `model:` labels. Never add either unasked.

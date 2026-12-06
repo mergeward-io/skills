@@ -24,7 +24,7 @@ default. Never write a field that is not in this list.
 | `post_merge.environment` | name of letters, digits, `.`, `-`, `_` | `default` |
 | `budget.max_auto_merges_per_day` | whole number | 10 |
 
-`.mergeward/**` is always protected, whatever the file says.
+`.mergeward/**`, `**/.claude/**` and `.mcp.json` always wait for a person, whatever the file says.
 
 `auto_merge.only_paths`, for example `only_paths: ["docs/**", "*.test.ts"]` under `auto_merge`, names the only paths that may merge without a person: every changed
 file must match one of its globs, and a renamed file must match at both its old and new path.
