@@ -108,8 +108,8 @@ outcome of a spike, a list agreed in conversation):
   each waits for, using the umbrella template in [the templates](reference/template.md). With
   two, offer one. If an open umbrella already covers this goal, propose adding the tickets to it
   instead of creating another.
-- The umbrella gets the `umbrella` label and no `model:` label. Mergeward never runs it, even
-  with the ready label, so the user can mark a whole milestone ready with the umbrella in it.
+- The umbrella gets the `umbrella` label and no `model:` label. With the backend Mergeward never runs it, even
+  with the ready label (the local script does not read the label and would run it), so the user can mark a whole milestone ready with the umbrella in it.
   It tracks the tickets in its checklist (status, pull requests, cost) only once someone the
   repository trusts vouches for the umbrella, as for a ticket: its author is the owner or a
   member, or it is assigned to one. So assign an umbrella that someone else or Mergeward wrote.
@@ -155,4 +155,4 @@ umbrella the user agreed to add the tickets to.
 Then, for each `depends-on:` ticket, add the native link from the new ticket to it, with the
 commands in [the templates](reference/template.md#dependencies). If the platform refuses
 (GitLab Free has no blocking links, older GitHub Enterprise Server no dependencies), say so
-and leave it: the `depends-on:` line already makes Mergeward wait.
+and leave it: the `depends-on:` line already makes Mergeward wait (with the backend; the local script does not read `depends-on:`).

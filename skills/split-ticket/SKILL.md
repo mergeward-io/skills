@@ -98,7 +98,7 @@ not its number:
   with the numeric `id` from `glab api projects/:id`.
 
 If the platform refuses the link (GitLab Free, older GitHub Enterprise Server), say so and go
-on: the `depends-on:` line already makes Mergeward wait.
+on: the `depends-on:` line already makes Mergeward wait (with the backend; the local script does not read `depends-on:`).
 
 ## 6. Link from the original
 
@@ -107,4 +107,7 @@ dependencies and any dropped criteria: `gh issue comment <n> --body-file <file>`
 `glab issue note <n> --message "$(cat <file>)"`. Do not close, relabel or edit the original.
 Then offer, and do only if the user agrees, one of: closing the original, or making it a real
 umbrella (add the `umbrella` label and a `- [ ] #n` checklist of the parts to its description,
-as `create-ticket`'s umbrella template shows). Never add `ready` to it. Report the URLs.
+as `create-ticket`'s umbrella template shows). Add `ready` to it only when the user asks, and say what it does: a ready umbrella makes each ticket
+of its checklist that has not started ready, once, and taking the label off does not undo that.
+With the backend Mergeward never runs the umbrella itself; the local script reads neither the
+`umbrella` label nor `depends-on:`. Report the URLs.
