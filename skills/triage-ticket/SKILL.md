@@ -98,6 +98,8 @@ the headline, and "Shadow:" in front of it in shadow mode.
    - `**Mergeward: landing this change set stopped at …, so it needs a person.**`
    - `**Mergeward: … was closed without being merged, so this change set needs a person.**`
    - the comment saying a member of the set got no pull request
+   - `<pull request> was not merged: <base> has moved since its checks ran, and the change set
+     could not be brought up to date: …` (quote the reason after it)
    - `**Mergeward did not act on this comment: this change set needs a person.**`
 
    If the newest of them is one of these, say what landed and what did not, as the comment lists
@@ -109,11 +111,17 @@ the headline, and "Shadow:" in front of it in shadow mode.
    …, and no runner is to resolve it. Nothing of the change set has landed …". If that is the
    newest, the set is open again: go on to the next step and offer `/mergeward` as there.
 2. **Hand-over.** If Mergeward's latest comment is the hand-over ("Mergeward tried N times to fix
-   this pull request and is handing it to you") and no one has commented after it, summarise in a
+   this pull request and is handing it to you:", where N can be 1) and no one has commented after it, summarise in a
    few lines what Mergeward tried and why the pull request still cannot merge. Then offer the two
    ways on: push a fix to the branch, or comment `/mergeward <what to change>` on the pull request
    (for a conflict, `/mergeward Resolve conflicts`). Post a comment only after the user confirms its
    exact text. Otherwise change nothing.
+
+   When the attempts stopped early, the comment also says `Mergeward stopped there: the agent
+   pushed nothing, and the commit and the failure are still the ones it was given, so another
+   attempt would be given the same input.` Quote it. Only a new commit on the branch, or a
+   `/mergeward` reply that says what to change, gets another try; adding the ready label or
+   waiting does not.
 3. **Mergeward asked a question on the pull request.** If Mergeward's newest comment on the pull
    request starts `Mergeward needs your input before it changes this pull request:` and no comment
    starting `/mergeward` is newer than it, Mergeward is waiting for a reply, whatever the gate's
@@ -157,6 +165,11 @@ the headline, and "Shadow:" in front of it in shadow mode.
      - `Waiting for the host to merge <branch> into the branch; the gate judges the new commit once its
        checks have run.`: the branch is being brought up to date; the gate judges the new commit
        once its checks have run.
+   - **Change set brought up to date.** A comment starting `**Mergeward brought this branch up to
+     date with `<base>`.**` says a runner merged the base into the branch as a new commit and ran
+     the change set's verify commands again, with no agent. The gate judges the new commits once
+     their checks have run, and the landing carries on only if it again says they may merge. Say
+     the user need do nothing.
    - **Shadow mode.** The first line is `**Mergeward gate (shadow mode): would auto-merge**`, or
      `**Mergeward gate (shadow mode): needs a human**` (or `… the change set needs a human`), and a
      line says "Shadow mode records the decision and merges nothing". Say Mergeward will not merge
