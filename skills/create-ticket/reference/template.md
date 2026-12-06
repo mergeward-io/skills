@@ -106,6 +106,9 @@ commas; the ticket's own repository is always included:
 repos: api, web
 ```
 
+A member matches by `path` or `owner/name`. A name that matches no member is dropped without a word,
+so copy the paths from `project.yml`.
+
 Write it only when the user says which repositories the change touches.
 
 ## Model labels

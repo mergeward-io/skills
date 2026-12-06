@@ -20,8 +20,12 @@ Look at the labels:
 - `mergeward:waiting`: go to "Waiting".
 - `mergeward:running` with a latest comment starting "Mergeward paused this ticket": go to
   "Paused".
+- `mergeward:running` on a ticket that is ready, with a latest comment starting "**Mergeward cannot
+  start this ticket yet:" or "**Mergeward has not started this ticket:": go to "Not started".
 - Anything else (running, merged, or no Mergeward label): say which state the ticket is in
-  and stop. Edit nothing, add no label.
+  and stop. Edit nothing, add no label. A ready ticket with no Mergeward label and no comment has
+  not been vouched for: it starts once its author is someone the repository trusts or it is
+  assigned to one of them (see the note on trust at the end).
 
 The ready label is the one the repository's Mergeward setup uses (usually `ready`). If it is
 not clear from the comment, which names it ("add the `…` label again"), ask the user.
@@ -60,7 +64,11 @@ When you change a ticket that exists, put each change's reason in the comment yo
 
 1. Summarise Mergeward's failure comment in a few lines: what it tried and what went wrong.
 2. Say whether retrying as is makes sense:
-   - Retry as is when the cause is outside the ticket: a runner or network problem, a flaky check. (A usage limit is not a
+   - Fix the setup first, then retry, when the cause's next step is setup: a Claude credential, Claude
+     Code missing on the runner, a runner too old, a job never picked up, cloning, containers or the
+     toolchain. The comment and the ticket's page link to the step to fix. A retry before that fails the
+     same way.
+   - Retry as is only for a passing problem: the network, a flaky check. (A usage limit is not a
      failure: see "Paused".)
    - Change the ticket first when the cause is in it: unclear scope, criteria that cannot be met,
      a change too big for one run, or the same failure twice. Say what to change. Offer to
@@ -156,7 +164,7 @@ the headline, and "Shadow:" in front of it in shadow mode.
      with `Not merged: Waiting: …` (it begins with the commit and the rules, as in "Commit `abc1234`, rules `…`."). Quote the wait and until when, as written (for example merge hours,
      a dated freeze, or the daily auto-merge budget). Say the pull request needs nothing from the
      user: Mergeward merges it on its own once the wait ends, if its last commit has not changed.
-     The same comment can end `Not merged: ` with no "Waiting:", for one of two other waits. Match
+     The same comment can end `Not merged: ` with no "Waiting:", for one of the other waits below. Match
      them by their words, say what each waits for, and say the user need do nothing: Mergeward goes
      on by itself.
      - `#N is merging into <branch> first. This pull request waits its turn: …`: another pull
@@ -165,11 +173,30 @@ the headline, and "Shadow:" in front of it in shadow mode.
      - `Waiting for the host to merge <branch> into the branch; the gate judges the new commit once its
        checks have run.`: the branch is being brought up to date; the gate judges the new commit
        once its checks have run.
-   - **Change set brought up to date.** A comment starting `**Mergeward brought this branch up to
-     date with `<base>`.**` says a runner merged the base into the branch as a new commit and ran
-     the change set's verify commands again, with no agent. The gate judges the new commits once
-     their checks have run, and the landing carries on only if it again says they may merge. Say
-     the user need do nothing.
+     - On GitLab, the same wait reads `Waiting for a runner to merge <base> into the branch (runner
+       0.7.0 or newer); the gate judges the new commit once its checks have run.`, or `<base> has moved
+       since the checks of <sha> ran, so Mergeward asked a runner to merge <base> into the branch instead
+       of merging it. …`. A runner does the update. When the branch conflicts it says `The branch
+       conflicts with <base>. A runner was asked to resolve it.`: Mergeward resolves it, and the user need do nothing.
+     - `<base> has moved since its checks ran. It is checked together with #a, #b on the newest commit
+       of <base> (#n), …` or `Checked together with #a, #b on the newest commit of <base>, and the
+       checks passed. Each merges in its turn, oldest verdict first.`: the pull requests waiting on
+       the branch are checked together, as a batch. The pull request also has a comment starting
+       `**Mergeward: this pull request is checked together with …`, and a draft pull request titled
+       `Mergeward batch: …` exists for the check. No one merges that draft pull request: Mergeward
+       closes it. Say the user need leave it alone.
+   - **Brought up to date.** A comment starting `**Mergeward brought this branch up to
+     date with `<base>`.**` is posted for every branch update: the host does it on GitHub, a runner
+     on GitLab, and a change set's pull request gets it too. The base was merged into the branch as a
+     new commit, with no agent. Only a change set's update also runs its verify commands again. The gate
+     judges the new commit once its checks have run, and the landing carries on only if it again says
+     it may merge. Say the user need do nothing.
+   - **After a wait.** Before you read the gate's last comment as "nothing asked of the user", look
+     for a newer comment from Mergeward:
+     - `**Mergeward: not merged.**`, or `**Mergeward: the gate said this pull request may auto-merge,
+       but it was not merged.**`: the pull request is now the user's to merge or change. Quote the
+       reason it gives, and do not say Mergeward will merge it.
+     - `**Mergeward: merged as `sha`,** after waiting its turn …`: it merged. Say so.
    - **Shadow mode.** The first line is `**Mergeward gate (shadow mode): would auto-merge**`, or
      `**Mergeward gate (shadow mode): needs a human**` or `… the change set would auto-merge` (or `… the change set needs a human`), and a
      line says "Shadow mode records the decision and merges nothing". Say Mergeward will not merge
@@ -190,7 +217,10 @@ Mergeward answered the ticket instead of changing code. The answer is in its com
 1. Summarise the answer in a few lines and point to the comment.
 2. Say that a reply starting `/mergeward` on the ticket follows it up. Offer to draft one. Say what
    limits a reply: Mergeward acts only on a reply from the owner, a member or a trusted author; a
-   reply on a pull request is cut at 4,000 characters; and at most 20 replies are taken.
+   reply is cut at 4,000 characters; and the agent is given the newest 30 entries of the
+   conversation (the pull request's limit is 20 comments, not this one). The owner or a member of the
+   owning team can also reply from the ticket's page: under "Mergeward's answer", write the reply and press
+   **Send reply**.
 3. Post the comment only after the user confirms its exact text. Otherwise change nothing.
 
 ## Waiting
@@ -211,8 +241,23 @@ tickets that were ready" and says "It starts once #n is merged, so it builds on 
 
 A job held by a usage limit has not failed. The ticket keeps `mergeward:running` and Mergeward
 comments "Mergeward paused this ticket: …". Quote it. It says the ticket starts again by itself
-when the limit allows, or that **Retry** on the ticket's page starts it now. Change nothing: do not
-add the ready label or edit the ticket.
+when the limit allows, or that **Retry** on the ticket's page starts it now. When the comment gives a time,
+the ticket starts again by itself at that time, and **Retry** starts it sooner. When it gives none, the
+ticket does not start by itself: the user presses **Retry** once the limit has cleared. Change nothing: do
+not add the ready label or edit the ticket.
+
+## Not started
+
+A ready ticket that has `mergeward:running` may not have started. Look for one of these comments
+and quote it with its "What to do next", rather than calling the ticket running:
+
+- `**Mergeward cannot start this ticket yet: <cause>.**`: the repository has no working way to run
+  jobs. Finish the setup or switch the way, as its links say. The ticket starts by itself once a job can run.
+- `**Mergeward has not started this ticket: the plan's repositories are all in use.**`: the plan
+  allows no more active repositories. Choose which are active on the Repositories page, or move the account to
+  another plan.
+
+Change nothing: do not add the ready label or edit the ticket.
 
 ## Put the ready label back
 
