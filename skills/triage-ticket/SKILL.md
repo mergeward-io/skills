@@ -69,6 +69,12 @@ When you change a ticket that exists, put each change's reason in the comment yo
      - "A retry starts from it and carries on, checking it first; delete the branch to have the
        retry start from scratch instead.": a retry carries on from that branch. To start over,
        the user deletes the branch before retrying.
+     - "A retry starts from it in each repository below and carries on, checking it first; delete
+       the branch in a repository to have the retry start from scratch there instead.": the ticket's
+       project has several repositories. The comment lists one line for each repository that holds
+       unfinished work. A retry carries on in each repository listed and starts from scratch in the
+       others. To start over in one repository, the user deletes its branch there before retrying;
+       the retry then starts from scratch in that repository only.
      - "A retry starts from scratch." (or no such paragraph): a retry starts again from an empty
        checkout, so retrying as is will likely time out again. Splitting the ticket (the
        `split-ticket` skill) or raising the agent time limit, as the comment says, is the way on.
@@ -119,9 +125,12 @@ the headline, and "Shadow:" in front of it in shadow mode.
      The dashboard shows the ticket as "Needs you" with "Reply on the pull request". Never suggest
      adding the ready label again or editing the ticket: neither answers the question.
    - Say a reply that adds nothing ("Try again") gets the same question back. When Mergeward says it
-     cannot reproduce a failing check, the reply names the check and what fails in it. When the check
-     fails only once the base branch is merged in, the reply asks Mergeward to merge the base branch
-     first.
+     cannot reproduce a failing check, the reply names the check and what fails in it. When a
+     check fails only once the base branch is merged in, Mergeward merges the base branch itself
+     (runner 0.7.4 or newer): the agent is told how far the branch is behind, and the commit it
+     pushes starts "Merge main and fix". The reply need not ask for it. Only with an older runner,
+     or when the agent still answers that it cannot reproduce the failure, ask Mergeward in the
+     reply to merge the base branch first.
    - Offer to draft the reply. Post it (`gh pr comment` or `glab mr note`) only after the user
      confirms its exact text. Otherwise change nothing.
 4. **Otherwise, the gate's comment says which of these holds.** Go through them in order. Edit nothing.
