@@ -11,7 +11,7 @@ default. Never write a field that is not in this list.
 | `always_human.changes` | `dependency_added`, `env_var_added`, `schema_change` | `[]` |
 | `auto_merge.max_lines_changed` | whole number | 200 |
 | `auto_merge.max_files_changed` | whole number | 10 |
-| `auto_merge.required_checks` | list of check names | `[]` |
+| `auto_merge.required_checks` | list of check names | `[]`: every check on the commit must pass, and there must be at least one |
 | `auto_merge.require_tests_touched` | `true`, `false` | `true` |
 | `auto_merge.only_paths` | list of globs, at least one; needs a gate that reads it (see below) | left out: any path |
 | `review.model_review` | `required`, `off` | `required` |
