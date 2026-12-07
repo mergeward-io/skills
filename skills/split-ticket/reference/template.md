@@ -1,6 +1,8 @@
 # Parts of a split ticket
 
-Each part is a change ticket that Mergeward can run alone. Mergeward's own tests run these
+Each part is a change ticket that Mergeward can run alone. A part may instead be a spike: write it as
+`create-ticket`'s spike template (`reference/template.md`, "Spike"), with `Part of #n`, `## Questions`
+and no criteria. Mergeward's own tests run these
 shapes through the checks it applies to every ticket and to its dependency lines.
 
 ## A part that comes first

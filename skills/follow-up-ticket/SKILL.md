@@ -63,7 +63,7 @@ to file it, stop: nothing was created.
 ## 5. Create
 
 Before creating, check the body against the rules in the template (a scope; at least one
-`- [ ]` criterion and a title that is not a question, unless it is a spike, which has `## Questions`
+`- [ ]` criterion and a title that is not a question, unless it is a spike, which has `## Questions` (the expected shape; Mergeward does not check it)
 and no criteria). Write the body to a
 temporary file, then `gh issue create --title "<title>" --body-file <file>` or
 `glab issue create --title "<title>" --description "$(cat <file>)"`, with `--label` for the

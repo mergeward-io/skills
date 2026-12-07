@@ -56,11 +56,12 @@ and say so plainly (for example "`gh` is not installed" or "`gh` is not logged i
   carry no `depends-on:` line. Do not chain independent parts to make an order.
 - Add a `Related: #<original>` line to every part.
 - A part is a new issue, so it is not given the original's comments. On GitHub it gets only the
-  original's title, description and last comments, through the `Related:` line: the first five issues
-  named, the body cut at 6,000 characters and the last 10 comments at 1,500 characters each. So when the
+  original's title, description and last comments, but only from issues Mergeward reads: the first five
+  issues named anywhere in the description (the `Related:` line, `depends-on:` and `Part of #n` included),
+  and only on GitHub with the repository's own issues. The body cut at 6,000 characters and the last 10 comments at 1,500 characters each. So when the
   original's comments hold part of the specification, copy what each part needs into that part's
   description (or post it as a comment on the part after it is created), and quote it as written.
-  Never rely on the `Related:` line for a specification that lived in a comment on the original.
+  Never rely on a named issue for a specification that lived in a comment on the original.
 - Give every part a `model:` label, without waiting to be asked, from the labels the repository
   has (`gh label list` or `glab label list`), with a one-line reason. Follow the repository's
   habit on recent tickets first; otherwise pick by size and risk, as in
@@ -87,7 +88,7 @@ write each body to a temporary file, then
 `glab issue create --title "<title>" --description "$(cat <file>)" --label "<model label>"`. Write the number the
 CLI prints into later parts as `depends-on: #n`. Before creating, check each body against
 the rules in the templates (a scope, at least one `- [ ]` criterion, a title that is not a
-question; a part that is a spike has `## Questions` and no criteria). Stop and report if a create fails; do not retry blindly or create duplicates.
+question; a part that is a spike has `## Questions`, the expected shape Mergeward does not check, and no criteria). Stop and report if a create fails; do not retry blindly or create duplicates.
 
 After creating a part with a `depends-on: #m` line, also add the platform's native link from
 it (`#n`) to `#m`. Mergeward reads both the same way. The GitHub API takes the blocker's id,
