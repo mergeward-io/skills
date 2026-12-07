@@ -92,7 +92,8 @@ without an answer.
   ask before creating it, as for `model:` labels. Never add either unasked.
 - When the repository has a `.mergeward/project.yml`, a ticket runs across the project's
   repositories. A line of its own, `repos: <path>, <path>`, narrows it to those members by their
-  `path`; the ticket's own repository is always included. Write the line only when the user says
+  `path` or `owner/name`; the ticket's own repository is always included. A name that matches no member
+  is dropped without a word, so copy the paths from `project.yml`. Write the line only when the user says
   which repositories the change touches.
 
 ## 5. Several tickets at once

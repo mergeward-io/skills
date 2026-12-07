@@ -21,6 +21,8 @@ Mergeward does not use a project while any of these is broken:
 
 - A repository is a member only if its own file says `project: <name>`. Listing it in another
   repository's `lands_after` or `members` does not make it one.
+- Each member is a repository added to Mergeward in the same account, or in one that shares its
+  owner. One Mergeward cannot reach, or one removed from it, stops the project being used.
 - `path` is relative: not absolute, no `..`, no `~`, `/` between directories, and no two members
   have the same `path`.
 - `lands_after` names only members, and does not go round in a cycle.

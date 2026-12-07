@@ -75,7 +75,8 @@ deployments are watched. The file alone does not switch enforce on: the reposito
 also presses **Switch on enforce** on its page of the dashboard (or passes `--enforce` to the
 local script). Until then the server's gate says "the rules say enforce but enforce is not switched on for this
 repository in Mergeward", and the local script says "the rules say enforce but Mergeward was
-started without --enforce". Tell the user so whenever a change sets `mode: enforce`. Before suggesting enforce, point to the repository's page on the Mergeward
+started without --enforce". On the free plan the gate says "the rules say enforce but the free
+plan judges in shadow mode only; move the account to a paid plan to enforce". Tell the user so whenever a change sets `mode: enforce`. Before suggesting enforce, point to the repository's page on the Mergeward
 dashboard: it shows how often the gate matched what people did and says when the repository has
 earned enforce. Only with the local script (a clone of Mergeward), run `pnpm mergeward report`
 instead and read what the gate would have done. Suggest enforce only if the

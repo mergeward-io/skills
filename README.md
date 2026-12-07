@@ -20,8 +20,7 @@ Every skill shows its full draft and writes nothing until you confirm. Ask in yo
 
 Use one of these per project, not several: each skill would appear twice.
 
-**From Mergeward.** The button on the repository's settings page, or `pnpm mergeward skills --repo owner/name` (the local script, run from a clone of Mergeward), opens a
-pull request that writes `.claude/skills/mergeward-<skill>/` (or `.agents/skills`,
+**From Mergeward.** The **Mergeward skills** card on the repository's settings page adds, updates or removes the skills, by a pull request on GitHub or a merge request on GitLab. Or `pnpm mergeward skills --repo owner/name` (the local script, run from a clone of Mergeward). Either writes `.claude/skills/mergeward-<skill>/` (or `.agents/skills`,
 `.github/skills`). Mergeward stamps each copy with its version and says when it is outdated or
 was edited by hand.
 

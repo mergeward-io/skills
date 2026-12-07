@@ -56,7 +56,8 @@ and say so plainly (for example "`gh` is not installed" or "`gh` is not logged i
   carry no `depends-on:` line. Do not chain independent parts to make an order.
 - Add a `Related: #<original>` line to every part.
 - A part is a new issue, so it is not given the original's comments. On GitHub it gets only the
-  original's title, description and last comments, through the `Related:` line. So when the
+  original's title, description and last comments, through the `Related:` line: the first five issues
+  named, the body cut at 6,000 characters and the last 10 comments at 1,500 characters each. So when the
   original's comments hold part of the specification, copy what each part needs into that part's
   description (or post it as a comment on the part after it is created), and quote it as written.
   Never rely on the `Related:` line for a specification that lived in a comment on the original.

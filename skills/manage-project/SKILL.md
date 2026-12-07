@@ -41,7 +41,9 @@ For each repository the user names, and the umbrella if there is one, find the d
 A 404 means the repository has no file yet. Never read it from a local working copy: a local edit
 or another branch is not what Mergeward reads. If a repository's `members` or `lands_after` names
 a repository the user did not mention, read that one too and tell the user, since it is part of
-the same project. Start from what is there, and keep every field and comment the user did not ask
+the same project. Each member must be a repository added to Mergeward in the same account, or in one
+that shares its owner: a repository Mergeward cannot reach, or one removed from it, stops the project
+being used. Start from what is there, and keep every field and comment the user did not ask
 to change.
 
 ## 3. Apply the change to the whole project
