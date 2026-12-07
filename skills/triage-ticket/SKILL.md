@@ -1,6 +1,6 @@
 ---
 name: triage-ticket
-description: Triage a ticket Mergeward sent back (mergeward:needs-info or mergeward:failed), answered (mergeward:answered), is holding for another ticket (mergeward:waiting) or whose pull request is open (mergeward:pr-open): still being worked on, left for a person, waiting to merge, waiting for the user's reply to a question Mergeward asked on it, or in shadow mode. Reads Mergeward's comment, explains what is missing, what failed, what it waits for or what the pull request needs, helps fix the description and puts the ready label back, or posts a /mergeward comment, after the user confirms.
+description: Triage a ticket Mergeward sent back (mergeward:needs-info or mergeward:failed), answered (mergeward:answered), is holding for another ticket (mergeward:waiting) or whose pull request is open (mergeward:pr-open) or was closed without being merged: closed without a merge, still being worked on, left for a person, waiting to merge, waiting for the user's reply to a question Mergeward asked on it, or in shadow mode. Reads Mergeward's comment, explains what is missing, what failed, what it waits for or what the pull request needs, helps fix the description and puts the ready label back, or posts a /mergeward comment, after the user confirms.
 ---
 
 # Triage a ticket Mergeward sent back
@@ -20,8 +20,9 @@ Look at the labels:
 - `mergeward:waiting`: go to "Waiting".
 - `mergeward:running` with a latest comment starting "Mergeward paused this ticket": go to
   "Paused".
-- `mergeward:running` on a ticket that is ready, with a latest comment starting "**Mergeward cannot
-  start this ticket yet:" or "**Mergeward has not started this ticket:": go to "Not started".
+- A latest comment starting "**Mergeward cannot start this ticket yet:" or "**Mergeward has not
+  started this ticket:", on a ready ticket, whatever its Mergeward labels (the first comes with
+  `mergeward:running`, the second with none): go to "Not started".
 - Anything else (running, merged, or no Mergeward label): say which state the ticket is in
   and stop. Edit nothing, add no label. A ready ticket with no Mergeward label and no comment has
   not been vouched for: it starts once its author is someone the repository trusts or it is
@@ -92,8 +93,8 @@ When you change a ticket that exists, put each change's reason in the comment yo
 
 ## Pull request open
 
-A ticket with `mergeward:pr-open` has a pull request, which keeps the label while it is open, so
-the labels look fine whatever the pull request is doing. Find it (linked from the ticket or
+A ticket with `mergeward:pr-open` has a pull request. It keeps the label after the pull request is
+closed without being merged too, so the labels look fine whatever the pull request is doing. Find it (linked from the ticket or
 Mergeward's comments). Read its comments (`gh pr view <n> --comments` or `glab mr view <n> --comments`),
 its head commit (`gh pr view <n> --json headRefOid` or `glab mr view <n>`), and its checks
 (`gh pr checks <n>` or `glab ci status`).
@@ -103,7 +104,20 @@ The gate's latest comment is the one whose first line starts with `**Mergeward g
 or the commit's checks in GitLab) says the same thing in one line. Its description starts with
 the headline, and "Shadow:" in front of it in shadow mode.
 
-1. **A change set that needs a person.** Look for these comments from Mergeward, on the pull
+1. **Closed without being merged.** Read the pull request's state first (`gh pr view <n> --json
+   state` or `glab mr view <n>`). If it is closed and not merged, and it is not part of a change set
+   with other pull requests still open (for those, see the next case):
+   - Say the pull request was closed without being merged, so nothing more happens on its own, and
+     the dashboard shows the ticket under Needs you.
+   - Say the two ways on: close the ticket if the change is not wanted, or add the ready label again
+     to have Mergeward start over. A new run starts from the base branch, not from the closed pull
+     request's commits, replaces the old branch and opens a new pull request, so the closed one
+     cannot be reopened afterwards.
+   - If the pull request was closed because the change was wrong, offer to fix the ticket's
+     description first, as in "Needs info", so the next run does not repeat it.
+   - Add the ready label only after the user confirms. Do not offer a `/mergeward` comment:
+     Mergeward does not act on one on a closed pull request.
+2. **A change set that needs a person.** Look for these comments from Mergeward, on the pull
    request or the ticket, newer than the hand-over:
    - `**Mergeward: landing this change set stopped at …, so it needs a person.**`
    - `**Mergeward: … was closed without being merged, so this change set needs a person.**`
@@ -120,7 +134,7 @@ the headline, and "Shadow:" in front of it in shadow mode.
    The exception is the comment saying a pull request "was not merged: its branch conflicts with
    …, and no runner is to resolve it. Nothing of the change set has landed …". If that is the
    newest, the set is open again: go on to the next step and offer `/mergeward` as there.
-2. **Hand-over.** If Mergeward's latest comment is the hand-over ("Mergeward tried N times to fix
+3. **Hand-over.** If Mergeward's latest comment is the hand-over ("Mergeward tried N times to fix
    this pull request and is handing it to you:", where N can be 1) and no one has commented after it, summarise in a
    few lines what Mergeward tried and why the pull request still cannot merge. Then offer the two
    ways on: push a fix to the branch, or comment `/mergeward <what to change>` on the pull request
@@ -132,7 +146,7 @@ the headline, and "Shadow:" in front of it in shadow mode.
    attempt would be given the same input.` Quote it. Only a new commit on the branch, or a
    `/mergeward` reply that says what to change, gets another try; adding the ready label or
    waiting does not.
-3. **Mergeward asked a question on the pull request.** If Mergeward's newest comment on the pull
+4. **Mergeward asked a question on the pull request.** If Mergeward's newest comment on the pull
    request starts `Mergeward needs your input before it changes this pull request:` and no comment
    starting `/mergeward` is newer than it, Mergeward is waiting for a reply, whatever the gate's
    comment says: it still says what it said of the same commit, so do not read it as "left for a
@@ -151,7 +165,7 @@ the headline, and "Shadow:" in front of it in shadow mode.
      reply to merge the base branch first.
    - Offer to draft the reply. Post it (`gh pr comment` or `glab mr note`) only after the user
      confirms its exact text. Otherwise change nothing.
-4. **Otherwise, the gate's comment says which of these holds.** Go through them in order. Edit nothing.
+5. **Otherwise, the gate's comment says which of these holds.** Go through them in order. Edit nothing.
    - **Still being worked on.** A job runs, a check is pending, or the gate's comment names a commit
      other than the head (it has not judged the last commit yet). Say Mergeward is still working on
      the pull request, and that nothing is asked of the user until it has a verdict.
@@ -241,14 +255,14 @@ tickets that were ready" and says "It starts once #n is merged, so it builds on 
 
 A job held by a usage limit has not failed. The ticket keeps `mergeward:running` and Mergeward
 comments "Mergeward paused this ticket: …". Quote it. It says the ticket starts again by itself
-when the limit allows, or that **Retry** on the ticket's page starts it now. When the comment gives a time,
-the ticket starts again by itself at that time, and **Retry** starts it sooner. When it gives none, the
-ticket does not start by itself: the user presses **Retry** once the limit has cleared. Change nothing: do
+when the limit allows, or that **Retry now** on the ticket's page starts it now. When the comment gives a time,
+the ticket starts again by itself at that time, and **Retry now** starts it sooner. When it gives none, the
+ticket does not start by itself: the user presses **Retry now** once the limit has cleared. Change nothing: do
 not add the ready label or edit the ticket.
 
 ## Not started
 
-A ready ticket that has `mergeward:running` may not have started. Look for one of these comments
+A ready ticket may not have started, with or without `mergeward:running`. Look for one of these comments
 and quote it with its "What to do next", rather than calling the ticket running:
 
 - `**Mergeward cannot start this ticket yet: <cause>.**`: the repository has no working way to run
