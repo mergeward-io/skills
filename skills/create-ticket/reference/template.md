@@ -39,10 +39,10 @@ at most each. A long specification, a stylesheet, a decision or a screenshot can
 a comment, or be attached to one. Comments from anyone else are left out, and so are images on
 GitLab and Jira. Keep the scope and the acceptance criteria in the description.
 
-## Spike (a question to answer, no code change)
+## Spike (a question to answer, usually no code change)
 
-Title starts with `Spike:` (or is a question ending in `?`). No criteria are required;
-Mergeward replies on the ticket instead of opening a pull request.
+Title starts with `Spike:`, or the title or body has a sentence ending in `?`. No criteria are required.
+The agent answers on the ticket, or changes code if it judges it must.
 
 ```markdown
 What we need to find out, and why.
