@@ -99,7 +99,9 @@ Mergeward's comments). Read its comments (`gh pr view <n> --comments` or `glab m
 its head commit (`gh pr view <n> --json headRefOid` or `glab mr view <n>`), and its checks
 (`gh pr checks <n>` or `glab ci status`).
 
-The gate's latest comment is the one whose first line starts with `**Mergeward gate (`. Its
+The gate's latest comment is the one whose first line starts with `**Mergeward gate (`, except at
+a hand-over, where the gate's comment is the part below a rule in the hand-over comment (see
+"Hand-over" below). Its
 `mergeward/gate` status on the head commit (`gh api repos/<owner>/<repo>/commits/<sha>/statuses`,
 or the commit's checks in GitLab) says the same thing in one line. Its description starts with
 the headline, and "Shadow:" in front of it in shadow mode.
@@ -140,6 +142,10 @@ the headline, and "Shadow:" in front of it in shadow mode.
    ways on: push a fix to the branch, or comment `/mergeward <what to change>` on the pull request
    (for a conflict, `/mergeward Resolve conflicts`). Post a comment only after the user confirms its
    exact text. Otherwise change nothing.
+
+   The hand-over and the gate's verdict are one comment: the hand-over text first, then the gate's
+   comment (`**Mergeward gate (`…) below a rule. Read the gate's part there. A conflict, which the
+   gate does not judge, gets the hand-over alone.
 
    When the attempts stopped early, the comment also says `Mergeward stopped there: the agent
    pushed nothing, and the commit and the failure are still the ones it was given, so another
@@ -199,12 +205,6 @@ the headline, and "Shadow:" in front of it in shadow mode.
        `**Mergeward: this pull request is checked together with …`, and a draft pull request titled
        `Mergeward batch: …` exists for the check. No one merges that draft pull request: Mergeward
        closes it. Say the user need leave it alone.
-   - **Brought up to date.** A comment starting `**Mergeward brought this branch up to
-     date with `<base>`.**` is posted for every branch update: the host does it on GitHub, a runner
-     on GitLab, and a change set's pull request gets it too. The base was merged into the branch as a
-     new commit, with no agent. Only a change set's update also runs its verify commands again. The gate
-     judges the new commit once its checks have run, and the landing carries on only if it again says
-     it may merge. Say the user need do nothing.
    - **After a wait.** Before you read the gate's last comment as "nothing asked of the user", look
      for a newer comment from Mergeward:
      - `**Mergeward: not merged.**`, or `**Mergeward: the gate said this pull request may auto-merge,
