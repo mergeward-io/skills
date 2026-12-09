@@ -45,9 +45,9 @@ Mergeward treats a ticket as a question when its title starts with `Spike:`, `In
 `Explore`, `Evaluate`, `Should`, `How`, `What`, `Why` or `Which`, or when the title or body has a sentence
 ending in `?`. No criteria are required. The agent answers on the ticket, or changes code if it judges it must.
 
-A title that starts with one of those words is answered on the ticket rather than changed, so a change
-must not start that way: "Which…" or "How…" is a question to Mergeward. Start a change's title with a verb
-such as "Add" or "Fix" instead.
+A title that starts with one of those words makes Mergeward treat the ticket as a question: it only waives
+the acceptance criteria, and the agent decides whether to answer or to change code. So start a change's
+title with a verb such as "Add" or "Fix" instead, to keep it asking for criteria.
 
 `## Questions` is the expected shape, for whoever answers: the list the agent works from. Mergeward does not
 check for it.

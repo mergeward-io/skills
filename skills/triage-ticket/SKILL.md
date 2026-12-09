@@ -201,6 +201,12 @@ the headline, and "Shadow:" in front of it in shadow mode.
        since the checks of <sha> ran, so Mergeward asked a runner to merge <base> into the branch instead
        of merging it. …`. A runner does the update. When the branch conflicts it says `The branch
        conflicts with <base>. A runner was asked to resolve it.`: Mergeward resolves it, and the user need do nothing.
+     - `The branch conflicts with <base>. Resolve the conflict; the gate judges the commit that resolves
+       it.`: no runner will resolve it. The author or user merges `<base>` into the branch or resolves
+       the conflict and pushes; the gate then judges the new commit. Do not tell them to wait.
+     - A comment starting `**Mergeward: this pull request conflicts with `<base>` again.**`: the attempts
+       to fix it were used up and Mergeward does not try again. The user merges `<base>` into the branch
+       or resolves the conflict, or comments `/mergeward` and what to change to have Mergeward try again.
      - `<base> has moved since its checks ran. It is checked together with #a, #b on the newest commit
        of <base> (#n), …` or `Checked together with #a, #b on the newest commit of <base>, and the
        checks passed. Each merges in its turn, oldest verdict first.`: the pull requests waiting on
@@ -238,7 +244,22 @@ the pull request carries the `gate` label, or has a gate comment (first line sta
 2. Read the gate's comment with the steps under "Pull request open" (the "Otherwise, the gate's
    comment says which of these holds" case): the pull request, its head commit, its checks and the
    gate's latest comment. Say what it says.
-3. Say what the author does next: a person's verdict means a person reviews and merges it; a
+3. If the gate's last words are a wait starting `Not gated:`, the gate is not judging it now. Say
+   what the author does, by the reason:
+   - `Not gated: the repository no longer gates pull requests Mergeward did not open.`: the setting
+     on the repository's Settings page is "Leave them alone". The owner changes it to "Gate those with
+     the gate label" or "Gate all of them", or the author merges it without the gate.
+   - `Not gated: the gate label was removed.`: the author adds the `gate` label again, or the owner
+     chooses "Gate all of them".
+   - `Not gated: it is a draft. Mark it ready for review to have it judged.`: the author marks it
+     ready for review.
+   - `Not gated: no one vouches for it. …`: its author is not the owner or an allowed author, and it
+     is not assigned to the owner or a member. The owner or a member assigns it to themself.
+   - `Not gated: its branch is in a fork.`: the gate only judges branches of the repository, so the
+     author pushes the branch to the repository and opens the pull request from there.
+   - `Not gated: its branch is one of Mergeward's.`: Mergeward's branches are not gated this way;
+     the author uses another branch name.
+   Otherwise, say what the author does next: a person's verdict means a person reviews and merges it; a
    conflict or a failed check is fixed by the author pushing to the branch. If the comment says
    `gate.yml requires a model review, and Mergeward cannot review a pull request it did not open.`,
    say that `review.model_review: required` holds every such pull request, and that the `edit-gate`
