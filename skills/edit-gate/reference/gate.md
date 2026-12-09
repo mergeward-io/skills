@@ -24,7 +24,7 @@ default. Never write a field that is not in this list.
 | `post_merge.environment` | name of letters, digits, `.`, `-`, `_` | `default` |
 | `budget.max_auto_merges_per_day` | whole number | 10 |
 
-For a pull request Mergeward did not open (a person opened it and added the `gate` label), `review.model_review: required` holds it for a person, because Mergeward cannot review it; `off` lets the rest of the rules decide.
+For a pull request Mergeward did not open (gated under the Settings choice "Gate those with the gate label", where a person adds the `gate` label, or "Gate all of them", where no label is needed; "Leave them alone" gates none), `review.model_review: required` holds it for a person, because Mergeward cannot review it; `off` lets the rest of the rules decide.
 
 `.mergeward/**`, `**/.claude/**` and `.mcp.json` always wait for a person, whatever the file says.
 

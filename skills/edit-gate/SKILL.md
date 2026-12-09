@@ -66,6 +66,8 @@ Apply what the user asked, and nothing else. Then sort the changes into two list
 - raising `review.max_risk`
 - changing `review.agent` (another model judges the risk)
 - `mode: enforce`
+- removing `post_merge.health_url` or lowering `post_merge.watch_minutes` (the watch after an
+  automatic merge gets weaker)
 
 **Tightens or neutral**: everything else (adding a path, lowering a limit, adding a check to a list
 that already has names, removing the last name of `auto_merge.required_checks`).
@@ -89,7 +91,9 @@ results look right, and say so if there are none yet.
 ## Pull requests Mergeward did not open
 
 On a first file and on any change, ask whether the repository gates pull requests Mergeward did
-not open (a person opens them and adds the `gate` label). If it does, say that the default
+not open. The repository's Settings page has three choices for **Pull requests Mergeward did not
+open**: "Leave them alone", "Gate those with the gate label" (a person opens them and adds the
+`gate` label) and "Gate all of them" (no label needed). If it is not "Leave them alone", say that the default
 `review.model_review: required` holds each of them for a person, with the reason "gate.yml
 requires a model review, and Mergeward cannot review a pull request it did not open.", because
 Mergeward can only review a pull request it opened. Offer `review.model_review: off`. It stays
