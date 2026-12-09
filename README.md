@@ -11,7 +11,7 @@ plugin and plugin marketplace.
 - `manage-project`: create or change a project's `.mergeward/project.yml` in every member
   repository (and the umbrella) at once, one pull request per repository.
 - `split-ticket`: split a large ticket into parts that can each ship alone.
-- `triage-ticket`: triage a ticket Mergeward sent back, answered or is holding for another ticket, or whose pull request is open (still being worked on, left for a person, waiting to merge, waiting for the user's reply to a question on it, or in shadow mode).
+- `triage-ticket`: triage a ticket Mergeward sent back, answered or is holding for another ticket, or whose pull request is open, or a pull request Mergeward did not open that it only gates (still being worked on, left for a person, waiting to merge, waiting for the user's reply to a question on it, or in shadow mode).
 
 Every skill shows its full draft and writes nothing until you confirm. Ask in your own words
 ("create tickets for this", "split #120"), or type `/` and choose one.
