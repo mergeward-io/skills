@@ -45,6 +45,10 @@ Propose each of these and ask the user to confirm each one on its own:
 
 Keep the other fields at the defaults (leave them out) unless the user asks.
 
+Also ask whether the repository gates pull requests Mergeward did not open: the setting **Pull
+requests Mergeward did not open** on the repository's Settings page in the dashboard. See
+"Pull requests Mergeward did not open" below.
+
 ## 4. Changes to an existing file
 
 Apply what the user asked, and nothing else. Then sort the changes into two lists.
@@ -81,6 +85,16 @@ dashboard: it shows how often the gate matched what people did and says when the
 earned enforce. Only with the local script (a clone of Mergeward), run `pnpm mergeward report`
 instead and read what the gate would have done. Suggest enforce only if the
 results look right, and say so if there are none yet.
+
+## Pull requests Mergeward did not open
+
+On a first file and on any change, ask whether the repository gates pull requests Mergeward did
+not open (a person opens them and adds the `gate` label). If it does, say that the default
+`review.model_review: required` holds each of them for a person, with the reason "gate.yml
+requires a model review, and Mergeward cannot review a pull request it did not open.", because
+Mergeward can only review a pull request it opened. Offer `review.model_review: off`. It stays
+under "Loosens the gate" and is confirmed on its own, as above. If the user keeps `required`,
+say that those pull requests will all wait for a person.
 
 ## 4a. A judgement about the change: `.mergeward/review.md`
 

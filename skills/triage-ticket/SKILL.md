@@ -11,6 +11,9 @@ Use the `gh` (GitHub) or `glab` (GitLab) CLI. If it is missing or not logged in,
 
 Read the ticket, its labels and its comments. Find Mergeward's latest comment.
 
+If the user gives a pull request that no ticket names, go to "Pull request Mergeward did not open"
+instead of reading labels.
+
 Look at the labels:
 
 - `mergeward:needs-info`: go to "Needs info".
@@ -223,6 +226,25 @@ the headline, and "Shadow:" in front of it in shadow mode.
      need do nothing.
    - **Anything else.** Quote the first and last lines of the gate's comment as written, and ask the user
      what they make of it. Do not guess.
+
+## Pull request Mergeward did not open
+
+A person opened this pull request and Mergeward did not: no ticket names it and it gets no
+`mergeward:*` labels, so a missing label does not mean it has not been vouched for. It applies when
+the pull request carries the `gate` label, or has a gate comment (first line starts
+`**Mergeward gate (`) and no `mergeward:*` ticket.
+
+1. Say Mergeward only gates this pull request. It does not write, fix or retry it.
+2. Read the gate's comment with the steps under "Pull request open" (the "Otherwise, the gate's
+   comment says which of these holds" case): the pull request, its head commit, its checks and the
+   gate's latest comment. Say what it says.
+3. Say what the author does next: a person's verdict means a person reviews and merges it; a
+   conflict or a failed check is fixed by the author pushing to the branch. If the comment says
+   `gate.yml requires a model review, and Mergeward cannot review a pull request it did not open.`,
+   say that `review.model_review: required` holds every such pull request, and that the `edit-gate`
+   skill can propose `off`.
+4. Do not offer a `/mergeward` comment (it only gets the reply that Mergeward only gates this pull
+   request), and do not offer the ready label or edit a ticket. Change nothing.
 
 ## Answered
 
