@@ -1,6 +1,6 @@
 ---
 name: triage-ticket
-description: Triage a ticket Mergeward sent back (mergeward:needs-info or mergeward:failed), answered (mergeward:answered), is holding for another ticket (mergeward:waiting) or whose pull request is open (mergeward:pr-open) or was closed without being merged: closed without a merge, still being worked on, left for a person, waiting to merge, waiting for the user's reply to a question Mergeward asked on it, or in shadow mode. Reads Mergeward's comment, explains what is missing, what failed, what it waits for or what the pull request needs, helps fix the description and puts the ready label back, or posts a /mergeward comment, after the user confirms.
+description: Triage a ticket Mergeward sent back (mergeward:needs-info or mergeward:failed), answered (mergeward:answered), is holding for another ticket (mergeward:waiting) or whose pull request is open (mergeward:pr-open) or was closed without being merged, or a pull request Mergeward did not open that is still being worked on, left for a person, waiting to merge, waiting for the user's reply to a question Mergeward asked on it, in shadow mode, or a ticket that is paused or not started. Reads Mergeward's comment, explains what is missing, what failed, what it waits for or what the pull request needs, helps fix the description and puts the ready label back, or posts a /mergeward comment, after the user confirms.
 ---
 
 # Triage a ticket Mergeward sent back

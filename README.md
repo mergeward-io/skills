@@ -5,13 +5,13 @@
 `SKILL.md` with frontmatter, and its reference files), and the repository is also a Claude Code
 plugin and plugin marketplace.
 
-- `create-ticket`: draft a ticket Mergeward can run.
+- `create-ticket`: draft a ticket Mergeward can run, or an umbrella for a group of tickets.
 - `follow-up-ticket`: turn a pull request review comment into a ticket that links it.
 - `edit-gate`: write or change `.mergeward/gate.yml`, flagging every change that loosens the gate, and write review rules in `.mergeward/review.md`.
 - `manage-project`: create or change a project's `.mergeward/project.yml` in every member
   repository (and the umbrella) at once, one pull request per repository.
 - `split-ticket`: split a large ticket into parts that can each ship alone.
-- `triage-ticket`: triage a ticket Mergeward sent back, answered or is holding for another ticket, or whose pull request is open, or a pull request Mergeward did not open that it only gates (still being worked on, left for a person, waiting to merge, waiting for the user's reply to a question on it, or in shadow mode).
+- `triage-ticket`: triage a ticket Mergeward sent back, answered or is holding for another ticket, or whose pull request is open, or a pull request Mergeward did not open that it only gates (still being worked on, left for a person, waiting to merge, waiting for the user's reply to a question on it, in shadow mode, paused or not started).
 
 Every skill shows its full draft and writes nothing until you confirm. Ask in your own words
 ("create tickets for this", "split #120"), or type `/` and choose one.
