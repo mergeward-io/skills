@@ -1,6 +1,6 @@
 # Ticket templates
 
-Mergeward runs a ticket only when it says how to tell the change is done. Keep these shapes:
+Mergeward runs a ticket only when its body has acceptance criteria, a list, or at least 20 words, or when it is a question. Keep these shapes:
 Mergeward's own tests run them through the checks it applies to every ticket, to questions
 and to dependency lines.
 
@@ -47,7 +47,7 @@ ending in `?`. No criteria are required. The agent answers on the ticket, or cha
 
 A title that starts with one of those words makes Mergeward treat the ticket as a question: it only waives
 the acceptance criteria, and the agent decides whether to answer or to change code. So start a change's
-title with a verb such as "Add" or "Fix" instead, to keep it asking for criteria.
+title with a verb such as "Add" or "Fix" and keep questions out of its body, or it is read as a question.
 
 `## Questions` is the expected shape, for whoever answers: the list the agent works from. Mergeward does not
 check for it.
@@ -95,12 +95,12 @@ at the end of the description, between `<!-- mergeward:umbrella:start -->` and
 `<!-- mergeward:umbrella:end -->`. It takes the first ticket named anywhere in a checklist item,
 so `- [ ] Fix the regression from #98` makes #98 a subtask. The description therefore holds no
 other `- [ ]` item that names a ticket. The rest of the description is free text, so a
-ticket put off until later is named in a sentence, not as a checklist item. Leave out
+ticket put off until later is named in a sentence, not as a checklist item. A checklist item in another account or on another host is listed as *Not tracked*. Leave out
 `Related:` when there is nothing to link.
 
 ## Agent and runner labels, and the repos line
 
-- `agent:<name>` makes Mergeward use that coding agent for the ticket. The only names it runs are `agent:claude` and `agent:copilot`; any other name gets a question back instead of a job.
+- `agent:<name>` makes Mergeward use that coding agent for the ticket. The only names it runs are `agent:claude` and `agent:copilot`; with the Mergeward server any other name gets a question back instead of a job, and with the local script an unknown agent fails the ticket.
 - `runner:<way>` makes Mergeward run the ticket in that way (for example on GitHub Actions).
 
 Add one only when the user asks for it and the repository has the label; ask before creating

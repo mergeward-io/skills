@@ -86,14 +86,14 @@ without an answer.
 ## Agent, way to run and repositories
 
 - An `agent:<name>` label picks the coding agent for the ticket; the only names Mergeward runs
-  are `agent:claude` and `agent:copilot`, and any other name gets a question back instead of a job; a `runner:<way>` label picks the
+  are `agent:claude` and `agent:copilot`, and with the Mergeward server any other name gets a question back instead of a job, while with the local script an unknown agent fails the ticket; a `runner:<way>` label picks the
   way to run it (for example on GitHub Actions). Add one only when the user asks for an agent
   or a way to run, and only when the repository has that label (`gh label list`). If it does not,
   ask before creating it, as for `model:` labels. Never add either unasked.
 - When the repository has a `.mergeward/project.yml` with no problems, a ticket runs across the project's
   repositories; otherwise it runs in its own repository alone. A line of its own, `repos: <path>, <path>`, narrows it to those members by their
   `path` or `owner/name`; the ticket's own repository is always included. A name that matches no member
-  is dropped without a word, so copy the paths from `project.yml`. Write the line only when the user says
+  is left out and nothing on the ticket says so, so copy the paths from `project.yml`. Write the line only when the user says
   which repositories the change touches.
 
 ## 5. Several tickets at once
@@ -111,8 +111,8 @@ outcome of a spike, a list agreed in conversation):
   each waits for, using the umbrella template in [the templates](reference/template.md). With
   two, offer one. If an open umbrella already covers this goal, propose adding the tickets to it
   instead of creating another.
-- The umbrella gets the `umbrella` label and no `model:` label. With the Mergeward server, Mergeward never runs it, even
-  with the ready label (neither the Mergeward server nor the local script runs an umbrella), so the user can mark a whole milestone ready with the umbrella in it.
+- The umbrella gets the `umbrella` label and no `model:` label. Mergeward never runs it, even
+  with the ready label (neither the Mergeward server nor the local script runs an umbrella). The milestone can be marked ready, and doing so with the umbrella in it starts the whole group.
   It tracks the tickets in its checklist (status, pull requests, cost) only once someone the
   repository trusts vouches for the umbrella, as for a ticket: its author is the owner or one of
   the repository's allowed authors (on GitLab and Jira, also Mergeward's own user), or it is
