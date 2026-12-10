@@ -94,9 +94,9 @@ On a first file and on any change, ask whether the repository gates pull request
 not open. The repository's Settings page has three choices for **Pull requests Mergeward did not
 open**: "Leave them alone", "Gate those with the gate label" (a person opens them and adds the
 `gate` label) and "Gate all of them" (no label needed). If it is not "Leave them alone", say that the default
-`review.model_review: required` holds each of them for a person, with the reason "gate.yml
-requires a model review, and Mergeward cannot review a pull request it did not open.", because
-Mergeward can only review a pull request it opened. Offer `review.model_review: off`. It stays
+`review.model_review: required` holds each of them for a person, with the reason "Mergeward does
+not review a pull request it did not open, and gate.yml requires a model review, so a person merges
+this one.", because Mergeward can only review a pull request it opened. Offer `review.model_review: off`. It stays
 under "Loosens the gate" and is confirmed on its own, as above. If the user keeps `required`,
 say that those pull requests will all wait for a person.
 
