@@ -110,4 +110,4 @@ as having problems rather than using it.
 
 Tell the user that each of these pull requests always needs a person to merge it, because
 `.mergeward/**` is protected and Mergeward never merges it on its own. Do not add a `ready`
-label, or any label, anywhere. Report every URL. Tell the user that a ticket can name the members it needs with a `repos: <path>, <path>` line of its own, instead of running across the whole project.
+label, or any label, anywhere. Report every URL. Tell the user that a ticket can name the members it needs with a `repos: <path>, <path>` line of its own, instead of running across the whole project, which needs the project to have no problems.

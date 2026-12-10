@@ -288,8 +288,7 @@ put this one after another: its comment then starts "Mergeward planned this tick
 tickets that were ready" and says "It starts once #n is merged, so it builds on top".
 
 1. Name the ticket Mergeward's comment says it waits for.
-2. Say the ticket starts on its own once that one is merged or closed (for a planned wait, merged),
-   and that adding the ready label starts it now. A declared dependency also stops by removing the
+2. Say the ticket starts on its own once that one is merged or closed, and that adding the ready label starts it now. A declared dependency also stops by removing the
    `depends-on` line from the description or the "blocked by" link.
 3. Offer to add the ready label. Only after a clear yes, add it (see the note on trust at the
    end). Otherwise change nothing.
@@ -297,10 +296,10 @@ tickets that were ready" and says "It starts once #n is merged, so it builds on 
 ## Paused
 
 A job held by a usage limit has not failed. The ticket keeps `mergeward:running` and Mergeward
-comments "Mergeward paused this ticket: …". Quote it. It says the ticket starts again by itself
-when the limit allows, or that **Retry now** on the ticket's page starts it now. When the comment gives a time,
-the ticket starts again by itself at that time, and **Retry now** starts it sooner. When it gives none, the
-ticket does not start by itself: the user presses **Retry now** once the limit has cleared. Change nothing: do
+comments "Mergeward paused this ticket: …". Quote it. When the comment gives a time, it says "Nothing: it starts again by itself. To start it sooner,
+retry from the ticket's page", and the ticket starts again by itself at that time; **Retry now**, the button on the
+ticket's page, starts it sooner. When it gives no time, it says "Retry from the ticket's page once the limit has
+cleared", and the ticket does not start by itself: the user presses **Retry now** once the limit has cleared. Change nothing: do
 not add the ready label or edit the ticket.
 
 ## Not started
