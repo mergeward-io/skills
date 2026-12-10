@@ -261,7 +261,7 @@ the pull request carries the `gate` label, or has a gate comment (first line sta
      the author uses another branch name.
    Otherwise, say what the author does next: a person's verdict means a person reviews and merges it; a
    conflict or a failed check is fixed by the author pushing to the branch. If the comment says
-   `gate.yml requires a model review, and Mergeward cannot review a pull request it did not open.`,
+   `Mergeward does not review a pull request it did not open, and gate.yml requires a model review, so a person merges this one.`,
    say that `review.model_review: required` holds every such pull request, and that the `edit-gate`
    skill can propose `off`.
 4. Do not offer a `/mergeward` comment (it only gets the reply that Mergeward only gates this pull
