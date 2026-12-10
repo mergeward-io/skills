@@ -111,5 +111,5 @@ Then offer, and do only if the user agrees, one of: closing the original, or mak
 umbrella (add the `umbrella` label and a `- [ ] #n` checklist of the parts to its description,
 as `create-ticket`'s umbrella template shows). Mergeward reads every `- [ ]` item that names a ticket as a subtask, so first turn the original's own acceptance criteria into plain list items or a sentence; only the parts stay checklist items. Add `ready` to it only when the user asks, and say what it does: a ready umbrella makes each ticket
 of its checklist that has not started ready, once, and taking the label off does not undo that.
-With the backend Mergeward never runs the umbrella itself; the local script reads neither the
-`umbrella` label nor `depends-on:`. Report the URLs.
+With the backend Mergeward never runs the umbrella itself; the local script skips it too, and does not
+read `depends-on:`. Report the URLs.
