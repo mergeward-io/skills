@@ -11,7 +11,7 @@ confirmation before creating anything. Every part follows the shapes in
 
 ## Reason and confidence
 
-Give every change you propose to a ticket (a split, a `model:` label, a dependency, a dropped criterion, a duplicate to close) a one-line reason and a confidence:
+Give every change you propose to a ticket (a split, a `model:` label, a dependency, a dropped criterion) a one-line reason and a confidence:
 
 - **high**: the ticket's own text or the repository's recent tickets settle it.
 - **medium**: they point that way but do not settle it.
@@ -55,13 +55,16 @@ and say so plainly (for example "`gh` is not installed" or "`gh` is not logged i
   `depends-on: <that part>` (several: `depends-on: <a>, <b>`). Parts that are independent
   carry no `depends-on:` line. Do not chain independent parts to make an order.
 - Add a `Related: #<original>` line to every part.
-- A part is a new issue, so it is not given the original's comments. On GitHub it gets only the
-  original's title, description and last comments, but only from issues Mergeward reads: the first five
-  issues named anywhere in the description (the `Related:` line, `depends-on:` and `Part of #n` included),
-  and only on GitHub with the repository's own issues. The body cut at 6,000 characters and the last 10 comments at 1,500 characters each. So when the
-  original's comments hold part of the specification, copy what each part needs into that part's
-  description (or post it as a comment on the part after it is created), and quote it as written.
-  Never rely on a named issue for a specification that lived in a comment on the original.
+- A part is a new issue, so it is not given the original's comments. What Mergeward gives it:
+  - The title, description and last comments of the issues the part names, and only on GitHub, for
+    issues in the repository itself.
+  - Only the first five issues named anywhere in the description, the `Related:` line,
+    `depends-on:` and `Part of #n` included.
+  - Each description cut at 6,000 characters, and the last 10 comments at 1,500 characters each.
+
+  So when the original's comments hold part of the specification, copy what each part needs into
+  that part's description (or post it as a comment on the part after it is created), and quote it
+  as written. Never rely on a named issue for a specification that lived in a comment on the original.
 - Give every part a `model:` label, without waiting to be asked, from the labels the repository
   has (`gh label list` or `glab label list`), with a one-line reason. Follow the repository's
   habit on recent tickets first; otherwise pick by size and risk, as in
@@ -70,7 +73,7 @@ and say so plainly (for example "`gh` is not installed" or "`gh` is not logged i
 - The original is kept as the record, not as an umbrella Mergeward tracks: Mergeward treats an
   issue as an umbrella when it has the `umbrella` label; the `- [ ] #n` checklist in its
   description is what it tracks. The comment in step 6 links the parts in order. Do not create a separate umbrella
-  ticket. Never mark the original `ready` while its parts run: it would run again as one big ticket.
+  ticket. Never mark the original `ready` while it is not an umbrella and its parts run: it would run again as one big ticket.
 
 ## 4. Confirm
 
@@ -88,7 +91,7 @@ write each body to a temporary file, then
 `glab issue create --title "<title>" --description "$(cat <file>)" --label "<model label>"`. Write the number the
 CLI prints into later parts as `depends-on: #n`. Before creating, check each body against
 the rules in the templates (a scope, at least one `- [ ]` criterion, a title that is not a
-question; a part that is a spike has `## Questions`, the expected shape Mergeward does not check, and no criteria). Stop and report if a create fails; do not retry blindly or create duplicates.
+question; a part that is a spike has a title that starts with `Spike:`, `## Questions` and no criteria; without the `Spike:` start Mergeward sends it back as needs-info). Stop and report if a create fails; do not retry blindly or create duplicates.
 
 After creating a part with a `depends-on: #m` line, also add the platform's native link from
 it (`#n`) to `#m`. Mergeward reads both the same way. The GitHub API takes the blocker's id,
@@ -100,7 +103,7 @@ not its number:
   with the numeric `id` from `glab api projects/:id`.
 
 If the platform refuses the link (GitLab Free, older GitHub Enterprise Server), say so and go
-on: the `depends-on:` line already makes Mergeward wait (with the backend; the local script does not read `depends-on:`).
+on: the `depends-on:` line already makes Mergeward wait (with the Mergeward server; the local script does not read `depends-on:`).
 
 ## 6. Link from the original
 
@@ -111,5 +114,5 @@ Then offer, and do only if the user agrees, one of: closing the original, or mak
 umbrella (add the `umbrella` label and a `- [ ] #n` checklist of the parts to its description,
 as `create-ticket`'s umbrella template shows). Mergeward reads every `- [ ]` item that names a ticket as a subtask, so first turn the original's own acceptance criteria into plain list items or a sentence; only the parts stay checklist items. Add `ready` to it only when the user asks, and say what it does: a ready umbrella makes each ticket
 of its checklist that has not started ready, once, and taking the label off does not undo that.
-With the backend Mergeward never runs the umbrella itself; the local script skips it too, and does not
+With the Mergeward server, Mergeward never runs the umbrella itself; the local script skips it too, and does not
 read `depends-on:`. Report the URLs.

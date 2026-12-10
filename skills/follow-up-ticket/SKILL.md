@@ -80,7 +80,7 @@ id, not its number:
   with the numeric `id` from `glab api projects/:id`.
 
 If the platform refuses the link (GitLab Free, older GitHub Enterprise Server), say so and go
-on: the `depends-on:` line already makes Mergeward wait (with the backend; the local script does not read `depends-on:`).
+on: the `depends-on:` line already makes Mergeward wait (with the Mergeward server; the local script does not read `depends-on:`).
 
 ## 6. Link back
 

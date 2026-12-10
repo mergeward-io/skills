@@ -1,7 +1,7 @@
 # Parts of a split ticket
 
 Each part is a change ticket that Mergeward can run alone. A part may instead be a spike: write it as
-`create-ticket`'s spike template (`reference/template.md`, "Spike"), with `Part of #n`, `## Questions`
+`create-ticket`'s spike template (`reference/template.md`, "Spike"), with `Part of #n`, a title that starts with `Spike:`, `## Questions`
 and no criteria. Mergeward's own tests run these
 shapes through the checks it applies to every ticket and to its dependency lines.
 
@@ -41,6 +41,22 @@ Part of #120: what this part adds once the first part is merged.
 
 Related: #120
 depends-on: #121
+```
+
+## A spike part
+
+Title: starts with `Spike:`, then what to find out, such as `Spike: which queue fits the upload retries`.
+Without that start, a part with no criteria goes back as needs-info.
+
+```markdown
+Part of #120: what this part finds out for the other parts.
+
+## Questions
+
+- First question?
+- Second question?
+
+Related: #120
 ```
 
 ## The comment on the original
