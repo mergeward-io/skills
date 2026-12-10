@@ -106,8 +106,8 @@ ticket put off until later is named in a sentence, not as a checklist item. Leav
 Add one only when the user asks for it and the repository has the label; ask before creating
 one. Never add either unasked.
 
-When the repository has a `.mergeward/project.yml`, a ticket runs across all the project's
-repositories. To narrow it, put a line of its own in the body, with member paths separated by
+When the repository has a `.mergeward/project.yml` with no problems, a ticket runs across all the
+project's repositories; otherwise it runs in its own repository alone. To narrow it, put a line of its own in the body, with member paths separated by
 commas; the ticket's own repository is always included:
 
 ```markdown
