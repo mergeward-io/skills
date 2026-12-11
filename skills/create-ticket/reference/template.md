@@ -95,7 +95,7 @@ at the end of the description, between `<!-- mergeward:umbrella:start -->` and
 `<!-- mergeward:umbrella:end -->`. It takes the first ticket named anywhere in a checklist item,
 so `- [ ] Fix the regression from #98` makes #98 a subtask. The description therefore holds no
 other `- [ ]` item that names a ticket. The rest of the description is free text, so a
-ticket put off until later is named in a sentence, not as a checklist item. A checklist item in another account or on another host is listed as *Not tracked*. Leave out
+ticket put off until later is named in a sentence, not as a checklist item. A checklist item in a repository that is not in this Mergeward account is listed as *Not tracked*. Leave out
 `Related:` when there is nothing to link.
 
 ## Agent and runner labels, and the repos line
