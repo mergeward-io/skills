@@ -27,9 +27,12 @@ Look at the labels:
   started this ticket:", on a ready ticket, whatever its Mergeward labels (the first comes with
   `mergeward:running`, the second with none): go to "Not started".
 - Anything else (running, merged, or no Mergeward label): say which state the ticket is in
-  and stop. Edit nothing, add no label. A ready ticket with no Mergeward label and no comment has
-  not been vouched for: it starts once its author is someone the repository trusts or it is
-  assigned to one of them (see the note on trust at the end).
+  and stop. Edit nothing, add no label. Two cases to name:
+  - Latest comment "The pull request was closed without merging. Add the `ready` label to start
+    this ticket again.": quote it and say adding the ready label starts the ticket again, with a
+    new pull request (see "Pull request open"). Offer it as under "Put the ready label back".
+  - A ready ticket with no Mergeward label and no comment has not been vouched for (see the note
+    on trust at the end).
 
 The ready label is the one the repository's Mergeward setup uses (usually `ready`). If it is
 not clear from the comment, which names it ("add the `…` label again"), ask the user.
@@ -97,15 +100,14 @@ When you change a ticket that exists, put each change's reason in the comment yo
 
 ## Pull request open
 
-A ticket with `mergeward:pr-open` has a pull request. It keeps the label after the pull request is
-closed without being merged too, so the labels look fine whatever the pull request is doing. Find it (linked from the ticket or
-Mergeward's comments). Read its comments (`gh pr view <n> --comments` or `glab mr view <n> --comments`),
+A ticket with `mergeward:pr-open` has a pull request. Mergeward takes the label off when the pull
+request is closed without being merged, but a ticket closed before that may still carry it. Find
+the pull request (linked from the ticket or Mergeward's comments). Read its comments (`gh pr view <n> --comments` or `glab mr view <n> --comments`),
 its head commit (`gh pr view <n> --json headRefOid` or `glab mr view <n>`), and its checks
 (`gh pr checks <n>` or `glab ci status`).
 
 The gate's latest comment is the one whose first line starts with `**Mergeward gate (`, except at
-a hand-over, where the gate's comment is the part below a rule in the hand-over comment (see
-"Hand-over" below). Its
+a hand-over (see "Hand-over" below). Its
 `mergeward/gate` status on the head commit (`gh api repos/<owner>/<repo>/commits/<sha>/statuses`,
 or the commit's checks in GitLab) says the same thing in one line. Its description starts with
 the headline, and "Shadow:" in front of it in shadow mode.
@@ -113,16 +115,16 @@ the headline, and "Shadow:" in front of it in shadow mode.
 1. **Closed without being merged.** Read the pull request's state first (`gh pr view <n> --json
    state` or `glab mr view <n>`). If it is closed and not merged, and it is not part of a change set
    with other pull requests still open (for those, see the next case):
-   - Say the pull request was closed without being merged, so nothing more happens on its own, and
-     the dashboard shows the ticket under Needs you.
-   - Say the two ways on: close the ticket if the change is not wanted, or add the ready label again
-     to have Mergeward start over. A new run starts from the base branch, not from the closed pull
+   - Say nothing more happens on its own, and the dashboard shows the ticket under Needs you.
+   - Quote Mergeward's comment on the ticket, "The pull request was closed without merging. Add
+     the `ready` label to start this ticket again.", if there. Say the two ways on: close the ticket if the change is not wanted, or add the ready
+     label again to have Mergeward start over. A new run starts from the base branch, not from the closed pull
      request's commits, replaces the old branch and opens a new pull request, so the closed one
      cannot be reopened afterwards.
    - If the pull request was closed because the change was wrong, offer to fix the ticket's
      description first, as in "Needs info", so the next run does not repeat it.
-   - Add the ready label only after the user confirms. Do not offer a `/mergeward` comment:
-     Mergeward does not act on one on a closed pull request.
+   - Offer the ready label as under "Put the ready label back". Do not offer a `/mergeward`
+     comment: Mergeward does not act on one on a closed pull request.
 2. **A change set that needs a person.** Look for these comments from Mergeward, on the pull
    request or the ticket, newer than the hand-over:
    - `**Mergeward: landing this change set stopped at …, so it needs a person.**`
@@ -134,8 +136,8 @@ the headline, and "Shadow:" in front of it in shadow mode.
 
    If the newest of them is one of these, say what landed and what did not, as the comment lists
    them. Say the change set is now the user's to finish: they merge or close its pull requests
-   themselves. Do not offer or post a `/mergeward` comment, and do not ask Mergeward to try again:
-   it does not act on one. Change nothing.
+   themselves. As for a closed pull request, offer no `/mergeward` comment and do not ask Mergeward
+   to try again. Change nothing.
 
    The exception is the comment saying a pull request "was not merged: its branch conflicts with
    …, and no runner is to resolve it. Nothing of the change set has landed …". If that is the
@@ -161,8 +163,7 @@ the headline, and "Shadow:" in front of it in shadow mode.
    starting `/mergeward` is newer than it, Mergeward is waiting for a reply, whatever the gate's
    comment says: it still says what it said of the same commit, so do not read it as "left for a
    person", "shadow mode" or "still being worked on". Do not read the gate's comment.
-   - Quote Mergeward's questions as they are written, and ask the user them one at a time, in plain
-     words, as in "Needs info". Do not invent answers.
+   - Quote Mergeward's questions and ask them as in "Needs info".
    - Say the pull request does not move until someone replies on it with `/mergeward <the reply>`.
      The dashboard shows the ticket as "Needs you" with "Reply on the pull request". Never suggest
      adding the ready label again or editing the ticket: neither answers the question.
@@ -228,9 +229,7 @@ the headline, and "Shadow:" in front of it in shadow mode.
      summarise the reasons in a few lines, as for "Left for a person".
    - **Merged or on its way, nothing asked of the user.** The first line ends `auto-merged`,
      `auto-merges in its turn` or, for pull requests judged together, `the change set lands in
-     order`: Mergeward merges it, or has, by itself. In shadow mode, `the change set would
-     auto-merge` is the same verdict without the merge, as under "Shadow mode". Say the user
-     need do nothing.
+     order`: Mergeward merges it, or has, by itself. Say the user need do nothing.
    - **Anything else.** Quote the first and last lines of the gate's comment as written, and ask the user
      what they make of it. Do not guess.
 
@@ -290,10 +289,10 @@ put this one after another: its comment then starts "Mergeward planned this tick
 tickets that were ready" and says "It starts once #n is merged, so it builds on top".
 
 1. Name the ticket Mergeward's comment says it waits for.
-2. Say the ticket starts on its own once that one is merged or closed, and that adding the ready label starts it now. A declared dependency also stops by removing the
+2. Say the ticket starts on its own once that one is merged or closed, and that adding the ready label starts it now. If that ticket has failed (`mergeward:failed`), it keeps holding this one until it is retried and merged, or closed. A declared dependency also stops by removing the
    `depends-on` line from the description or the "blocked by" link.
-3. Offer to add the ready label. Only after a clear yes, add it (see the note on trust at the
-   end). Otherwise change nothing.
+3. Offer to add the ready label. Only after a clear yes, add it (see "Put the ready label back").
+   Otherwise change nothing.
 
 ## Paused
 
