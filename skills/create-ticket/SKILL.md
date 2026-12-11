@@ -63,7 +63,7 @@ spike template (title starting `Spike:`; no criteria needed).
   go in a comment or be attached there. Comments from anyone else are left out, and so are images
   on GitLab and Jira. The scope and the acceptance criteria stay in the description, where a
   reader sees them first. Say so in the draft when a long part is meant to go in a comment.
-- Write each dependency as a line of its own, `depends-on: #n` (several: `depends-on: #n, #m`).
+- Write each dependency as a line of its own, `depends-on: #n` (several: `depends-on: #n, #m`; on Jira, the issue key, `depends-on: PROJ-12`).
   After creating, also add the platform's own "blocked by" link (step 8). Mergeward reads
   both, except on Jira, where only the `depends-on:` line is read; the line is what works everywhere.
 - Steps only a person can do (buying a domain, changing a setting on the host, supplying a
@@ -93,7 +93,7 @@ without an answer.
 - When the repository has a `.mergeward/project.yml` with no problems, a ticket runs across the project's
   repositories; otherwise it runs in its own repository alone. A line of its own, `repos: <path>, <path>`, narrows it to those members by their
   `path` or `owner/name`; the ticket's own repository is always included. A name that matches no member
-  is left out and nothing on the ticket says so, so copy the paths from `project.yml`. Write the line only when the user says
+  is left out: only the ticket's page in Mergeward says so, and nothing is written on the issue, so copy the paths from `project.yml`. Write the line only when the user says
   which repositories the change touches.
 
 ## 5. Several tickets at once
