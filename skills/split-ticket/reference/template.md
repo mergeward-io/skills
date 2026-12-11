@@ -46,7 +46,7 @@ depends-on: #121
 ## A spike part
 
 Title: starts with `Spike:`, then what to find out, such as `Spike: which queue fits the upload retries`.
-Without that start, a part with no criteria goes back as needs-info.
+That start is what makes Mergeward read the part as a question, so it asks for no criteria.
 
 ```markdown
 Part of #120: what this part finds out for the other parts.

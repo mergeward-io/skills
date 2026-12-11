@@ -1,6 +1,6 @@
 {
   "name": "@mergeward/skills",
-  "version": "0.0.39",
+  "version": "0.0.40",
   "description": "Agent skills for working on a project Mergeward watches",
   "license": "Apache-2.0",
   "repository": {

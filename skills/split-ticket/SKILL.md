@@ -21,8 +21,6 @@ Show both beside each change. When you offer the choice, offer "apply all", "app
 ones, ask me about the rest" and "apply none". Apply nothing before the user answers. The ready
 label is never one of the high ones: it stays a separate question, asked as below.
 
-The comment you leave on the original (step 6) gives each part's reason.
-
 ## 1. Check the tools
 
 Pick the CLI from the `origin` remote: `gh` for GitHub, `glab` for GitLab. Run
@@ -57,7 +55,8 @@ and say so plainly (for example "`gh` is not installed" or "`gh` is not logged i
 - Add a `Related: #<original>` line to every part.
 - A part is a new issue, so it is not given the original's comments. What Mergeward gives it:
   - The title, description and last comments of the issues the part names, and only on GitHub, for
-    issues in the repository itself.
+    issues in the repository itself or in another GitHub repository of the account, or of an account
+    that shares its owner. Any other issue is noted as not read.
   - Only the first five issues named anywhere in the description, the `Related:` line,
     `depends-on:` and `Part of #n` included.
   - Each description cut at 6,000 characters, and the last 10 comments at 1,500 characters each.
@@ -90,8 +89,12 @@ write each body to a temporary file, then
 `gh issue create --title "<title>" --body-file <file> --label "<model label>"` or
 `glab issue create --title "<title>" --description "$(cat <file>)" --label "<model label>"`. Write the number the
 CLI prints into later parts as `depends-on: #n`. Before creating, check each body against
-the rules in the templates (a scope, at least one `- [ ]` criterion, a title that is not a
-question; a part that is a spike has a title that starts with `Spike:`, `## Questions` and no criteria; without the `Spike:` start Mergeward sends it back as needs-info). Stop and report if a create fails; do not retry blindly or create duplicates.
+the shapes in the templates. These are this skill's own shape for a change part, not Mergeward's
+rules: a scope, at least one `- [ ]` criterion, and a title that starts with a verb rather than
+with one of the question words Mergeward reads as a question (such as `Spike`, `Investigate`,
+`How` or `Should`). A spike part has a title that starts with `Spike:`, `## Questions` and no
+criteria. That `Spike:` start is what makes Mergeward read the part as a question, so it asks for
+no criteria. Stop and report if a create fails; do not retry blindly or create duplicates.
 
 After creating a part with a `depends-on: #m` line, also add the platform's native link from
 it (`#n`) to `#m`. Mergeward reads both the same way. The GitHub API takes the blocker's id,
