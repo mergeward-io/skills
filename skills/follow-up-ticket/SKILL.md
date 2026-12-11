@@ -48,7 +48,7 @@ and the author. Look at the code the comment is about before drafting.
   questions you show the user instead.
 - If it must wait for another ticket, add a line of its own, `depends-on: #<n>`.
 - Pick labels only from `gh label list` or `glab label list`. Never add a `ready` label
-  unless the user says so; if they do, add it. A ready ticket starts only when its author is the owner or an allowed author, or it is assigned to the owner or a member, so assign it when someone else or Mergeward wrote it. A member's own ticket starts once it is assigned to the owner or a member.
+  unless the user says so; if they do, add it. A ready ticket starts only when its author is the owner or an allowed author, or it is assigned to the owner or a member, so assign it when someone else wrote it, or when Mergeward wrote it on GitHub, where it writes as its App. On GitLab and Jira it writes as the user who owns the stored credentials, a trusted author, so its ticket needs no assignment. A member's own ticket starts once it is assigned to the owner or a member.
 - Give the ticket a `model:` label, without waiting to be asked, with a one-line reason. Match
   the repository's recent tickets first; otherwise pick by size and risk, as in
   [the template](reference/template.md#model-labels). Leave it out only when the repository has

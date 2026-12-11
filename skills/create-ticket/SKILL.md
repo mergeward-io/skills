@@ -112,7 +112,7 @@ outcome of a spike, a list agreed in conversation):
   two, offer one. If an open umbrella already covers this goal, propose adding the tickets to it
   instead of creating another.
 - The umbrella gets the `umbrella` label and no `model:` label. Mergeward never runs it, even
-  with the ready label (neither the Mergeward server nor the local script runs an umbrella). The milestone can be marked ready, and doing so with the umbrella in it starts the whole group.
+  with the ready label (neither the Mergeward server nor the local script runs an umbrella).
   It tracks the tickets in its checklist (status, pull requests, cost) only once someone the
   repository trusts vouches for the umbrella, as for a ticket: its author is the owner or one of
   the repository's allowed authors (on GitLab and Jira, also Mergeward's own user), or it is
