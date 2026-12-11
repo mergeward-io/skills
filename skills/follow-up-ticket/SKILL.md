@@ -47,8 +47,9 @@ and the author. Look at the code the comment is about before drafting.
 - Only criteria the comment supports. Do not invent requirements; put doubts in the open
   questions you show the user instead.
 - If it must wait for another ticket, add a line of its own, `depends-on: #<n>`.
+- In a project of several repositories, a line of its own, `repos: <path>, <path>`, narrows the ticket to those members, as `create-ticket` shows.
 - Pick labels only from `gh label list` or `glab label list`. Never add a `ready` label
-  unless the user says so; if they do, add it. A ready ticket starts only when its author is the owner or an allowed author, or it is assigned to the owner or a member, so assign it when someone else wrote it, or when Mergeward wrote it on GitHub, where it writes as its App. On GitLab and Jira it writes as the user who owns the stored credentials, a trusted author, so its ticket needs no assignment. A member's own ticket starts once it is assigned to the owner or a member.
+  unless the user says so; if they do, add it. A ready ticket starts only when its author is the owner or an allowed author, or it is assigned to the owner or a member, or the owner or a member presses **Start** beside it on the Tickets page. So assign it when someone else wrote it, or when Mergeward wrote it on GitHub, where it writes as its App. On GitLab and Jira it writes as the user who owns the stored credentials, a trusted author, so its ticket needs no assignment. A member's own ticket starts once it is assigned to the owner or a member.
 - Give the ticket a `model:` label, without waiting to be asked, with a one-line reason. Match
   the repository's recent tickets first; otherwise pick by size and risk, as in
   [the template](reference/template.md#model-labels). Leave it out only when the repository has
@@ -72,7 +73,7 @@ confirmed labels. Stop and report if the create fails; do not retry blindly or c
 duplicates.
 
 If the body has a `depends-on: #m` line, also add the platform's native link from the new
-ticket (`#n`) to `#m`. Mergeward reads both the same way. The GitHub API takes the blocker's
+ticket (`#n`) to `#m`. Mergeward reads both the same way, but only for a blocker in the same repository. The GitHub API takes the blocker's
 id, not its number:
 
 - GitHub: `id=$(gh api "repos/{owner}/{repo}/issues/<m>" --jq .id)`, then

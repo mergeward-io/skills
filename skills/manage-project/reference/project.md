@@ -10,7 +10,7 @@ that is not in this list.
 | `project` | the project's name: up to 64 lowercase letters, digits, `-` and `_`, starting with a letter or digit (required) | |
 | `path` | where the repository sits in the workspace, relative to its root: `web`, `apps/web`, or `.` for the root (required) | |
 | `lands_after` | list of members, as `owner/name`, whose pull requests merge before this one's | `[]` |
-| `verify` | a command run from `path` after every run that changes something; posts `mergeward/verify` on every pull request of the set | none |
+| `verify` | a command run from `path` after every run that changes something, and again on the set's heads before it merges; posts `mergeward/verify` on every pull request of the set | none |
 | `members` | on an umbrella repository, the members it expects, as `owner/name` | `[]` |
 
 `.mergeward/**` is always protected, so a change to this file always needs a person.
