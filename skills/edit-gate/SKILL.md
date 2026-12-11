@@ -79,7 +79,7 @@ deployments are watched. The file alone does not switch enforce on: the reposito
 also presses **Switch on enforce** on its page of the dashboard (or passes `--enforce` to the
 local script). Until then the server's gate says "the rules say enforce but enforce is not switched on for this
 repository in Mergeward", and the local script says "the rules say enforce but Mergeward was
-started without --enforce". On the free plan the gate says "the rules say enforce but the free
+started without --enforce". Where the server does not let a free account enforce, the gate says "the rules say enforce but the free
 plan judges in shadow mode only; move the account to a paid plan to enforce". Tell the user so whenever a change sets `mode: enforce`. Before suggesting enforce, point to the repository's page on the Mergeward
 dashboard: it shows how often the gate matched what people did and says when the repository has
 earned enforce. Only with the local script (a clone of Mergeward), run `pnpm mergeward report`
@@ -97,6 +97,8 @@ not review a pull request it did not open, and gate.yml requires a model review,
 this one. Such pull requests merge alone only where review.model_review is off.", because Mergeward can only review a pull request it opened. Offer `review.model_review: off`. It stays
 under "Loosens the gate" and is confirmed on its own, as above. If the user keeps `required`,
 say that those pull requests will all wait for a person.
+
+A labelled pull request is gated only when it is not a draft, its branch is not in a fork, and someone vouches for it (its author is the owner or an allowed author, or it is assigned to the owner or a member); otherwise it shows *Not gated* on the dashboard, and the dashboard's docs list the rules in full.
 
 ## 4a. A judgement about the change: `.mergeward/review.md`
 
