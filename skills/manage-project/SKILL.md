@@ -62,7 +62,9 @@ Work out the new file for every repository, not only the one the user talked abo
   `lands_after` entry is another member that lands first ("web lands after api" goes in web's
   file as `lands_after: [acme/api]`). `verify` is a command run from that member's `path`.
 - **Add an umbrella repository**: a file in it naming the project, with its own `path` (usually
-  `.`, the workspace root) and `members` listing every other member.
+  `.`, the workspace root) and `members` listing every other member. An umbrella repository is not
+  the same as an issue labelled `umbrella`: that label makes Mergeward treat the issue as a group of
+  tickets, while this repository only holds the project's file.
 - **Drop the umbrella**: delete its `.mergeward/project.yml`, and remove it from any member's
   `lands_after`. The members keep their own files; a project needs no umbrella.
 
