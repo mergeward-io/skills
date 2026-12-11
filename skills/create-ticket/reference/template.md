@@ -114,8 +114,8 @@ commas; the ticket's own repository is always included:
 repos: api, web
 ```
 
-A member matches by `path` or `owner/name`. A name that matches no member is dropped without a word,
-so copy the paths from `project.yml`.
+A member matches by `path` or `owner/name`. A name that matches no member is left out. Only the ticket's
+page in Mergeward says so; nothing is written on the issue. So copy the paths from `project.yml`.
 
 Write it only when the user says which repositories the change touches.
 
@@ -143,7 +143,7 @@ has no `model:` labels (say so), and never put one on an umbrella.
 
 ## Dependencies
 
-One line per ticket list, on a line of its own: `depends-on: #12` or `depends-on: #12, #13`.
+One line per ticket list, on a line of its own: `depends-on: #12` or `depends-on: #12, #13`. On Jira the line takes the issue key instead: `depends-on: PROJ-12`.
 Once the ticket exists (say as #20), add the native link as well, one per dependency. Mergeward
 reads it the same way as the line: the ticket waits until #12 is merged or closed.
 
@@ -162,6 +162,6 @@ reads it the same way as the line: the ticket waits until #12 is merged or close
     -f target_project_id=<project id> -f target_issue_iid=12 -f link_type=is_blocked_by
   ```
 
-Only link tickets of the same repository: Mergeward ignores a blocker in another one in the link. A `depends-on:` line holds only tickets of this repository too: it reads the number after `#` and drops the repository before it, so `depends-on: acme/api#12` would wait for this repository's #12. Name a ticket of another repository in a sentence instead. When
+Only link tickets of the same repository: Mergeward ignores a blocker in another one in the link. A `depends-on:` line holds only tickets of this repository too: it reads the number after `#` and drops the repository before it, so `depends-on: acme/api#12` would wait for this repository's #12. Name a ticket of another repository in a sentence instead, but never start that sentence with "Depends on" or "depends-on": Mergeward reads any line that starts so, and "Depends on acme/api#12" would wait for this repository's #12. Write "Needs acme/api#12 merged first." instead. When
 adding a dependency to a ticket that already exists, change its `depends-on:` line and add
 the link, so the two agree.
