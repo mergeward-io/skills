@@ -24,6 +24,8 @@ Follow-up to #123: what the reviewer pointed out and why it can wait, in one or 
 Related: #123
 ```
 
+On GitLab, write `!123` for the merge request in both lines (`#123` there is an issue).
+
 ## Model labels
 
 The ticket gets one `model:` label from those the repository has. Match the repository's recent
@@ -43,3 +45,5 @@ Follow-up to #123: the question the reviewer raised and why it matters.
 
 Related: #123
 ```
+
+On GitLab, write `!123` for the merge request in both lines (`#123` there is an issue).

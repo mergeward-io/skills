@@ -38,7 +38,7 @@ and the author. Look at the code the comment is about before drafting.
 - The title is a short imperative sentence for the work, not the reviewer's words and not a
   question. If the comment is a question or asks for an investigation, draft a spike
   instead, with a title that starts with `Spike:`, as in [the template](reference/template.md).
-- The body has a scope, at least one `- [ ]` acceptance criterion that can be checked,
+- A change ticket's body has a scope, at least one `- [ ]` acceptance criterion that can be checked,
   including tests, and a `Related:` line that links the pull request, for example
   `Related: #123` (the pull request number; on GitLab a merge request is `!123`, since `#123` there is an
   issue; write the full URL if it is in another repository). Quote the comment's URL, file and
@@ -62,9 +62,10 @@ to file it, stop: nothing was created.
 
 ## 5. Create
 
-Before creating, check the body against the rules in the template (a scope; at least one
-`- [ ]` criterion and a title that is not a question, unless it is a spike, which has `## Questions` (the expected shape; Mergeward does not check it)
-and no criteria). Write the body to a
+Before creating, check the body against the rules in the template. A change needs a scope, at
+least one `- [ ]` criterion and a title that is not a question. A spike has a title that starts with
+`Spike:`, a `## Questions` section (the expected shape; Mergeward does not check it) and no scope
+or criteria. Write the body to a
 temporary file, then `gh issue create --title "<title>" --body-file <file>` or
 `glab issue create --title "<title>" --description "$(cat <file>)"`, with `--label` for the
 confirmed labels. Stop and report if the create fails; do not retry blindly or create

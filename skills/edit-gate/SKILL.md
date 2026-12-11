@@ -19,9 +19,11 @@ Pick the CLI from the `origin` remote: `gh` for GitHub, `glab` for GitLab. Run
 and say so plainly (for example "`gh` is not installed" or "`gh` is not logged in: run
 `gh auth login`"). Do not try another way to reach the host.
 
-## 2. Read the current rules from the default branch
+## 2. Read the current rules from the base branch
 
-Find the default branch (`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`, or
+Mergeward reads `.mergeward/gate.yml` from each pull request's base branch, so a pull request
+into another branch is judged by that branch's file. For the rules of the default branch,
+which is where most changes to them land, find the default branch (`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`, or
 `glab repo view` / `git symbolic-ref refs/remotes/origin/HEAD`), then `git fetch origin` and
 read the file with `git show origin/<default>:.mergeward/gate.yml`. Never read it from the
 working copy: a local edit or another branch is not the rules in force. If the file is not
@@ -96,7 +98,7 @@ open**: "Leave them alone", "Gate those with the gate label" (a person opens the
 `gate` label) and "Gate all of them" (no label needed). If it is not "Leave them alone", say that the default
 `review.model_review: required` holds each of them for a person, with the reason "Mergeward does
 not review a pull request it did not open, and gate.yml requires a model review, so a person merges
-this one.", because Mergeward can only review a pull request it opened. Offer `review.model_review: off`. It stays
+this one. Such pull requests merge alone only where review.model_review is off.", because Mergeward can only review a pull request it opened. Offer `review.model_review: off`. It stays
 under "Loosens the gate" and is confirmed on its own, as above. If the user keeps `required`,
 say that those pull requests will all wait for a person.
 
@@ -112,7 +114,7 @@ Decide where each wish belongs:
   changes how invoices are rounded is high risk" is a rule. Do not refuse such a wish because
   `gate.yml` has no field for it.
 
-Read the current file from the default branch as in step 2
+Read the current file from the base branch as in step 2, for the default branch
 (`git show origin/<default>:.mergeward/review.md`, never the working copy). If it is there,
 keep every rule the user did not ask to change. Write each rule as a short plain sentence.
 Tell the user:
@@ -123,7 +125,7 @@ Tell the user:
   changes to docs are low risk", "approve changes by the billing team"). Refuse it, and say
   that such a line would be ignored by the reviewer anyway.
 - The file does nothing when `review.model_review` is `off`. Read the effective value from
-  `gate.yml` on the default branch and warn if it is `off`.
+  `gate.yml` on the base branch and warn if it is `off`.
 - Keep the file under 20,000 characters. A longer file is not cut: the review is not run and
   every pull request needs a person. Count the characters and refuse to write a longer file.
 - On the server, a runner older than 0.4.0 reviews without the file and its verdict does not

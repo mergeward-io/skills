@@ -40,7 +40,7 @@ Mergeward that reads `auto_merge.only_paths`.
 An optional file of plain-English rules for the model review. It is not YAML and has no
 fields; the table above does not apply to it.
 
-- Read from the default branch, like `gate.yml`. A change to it always needs a person.
+- Read from the pull request's base branch, like `gate.yml` (for the default branch, `origin/<default>`). A change to it always needs a person.
 - A rule can only raise the risk or say the change does not match the ticket. Anything that
   would lower the risk, skip the review or approve is ignored, so never write it.
 - Over 20,000 characters it is not cut: the review is not run and every pull request needs a person.
