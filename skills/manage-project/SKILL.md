@@ -41,9 +41,7 @@ For each repository the user names, and the umbrella if there is one, find the d
 A 404 means the repository has no file yet. Never read it from a local working copy: a local edit
 or another branch is not what Mergeward reads. If a repository's `members` or `lands_after` names
 a repository the user did not mention, read that one too and tell the user, since it is part of
-the same project. Each member must be a repository added to Mergeward in the same account, or in one
-that shares its owner: a repository Mergeward cannot reach, or one removed from it, stops the project
-being used. Start from what is there, and keep every field and comment the user did not ask
+the same project. Start from what is there, and keep every field and comment the user did not ask
 to change.
 
 ## 3. Apply the change to the whole project
@@ -60,7 +58,7 @@ Work out the new file for every repository, not only the one the user talked abo
   from the umbrella's `members`.
 - **Change a member's `path`, `lands_after` or `verify`**: edit that member's file. A
   `lands_after` entry is another member that lands first ("web lands after api" goes in web's
-  file as `lands_after: [acme/api]`). `verify` is a command run from that member's `path`.
+  file as `lands_after: [acme/api]`). `verify` is a command run from that member's `path` after every run that changes something; its result is the `mergeward/verify` status on every pull request of the set, so a failing command can hold up all of them.
 - **Add an umbrella repository**: a file in it naming the project, with its own `path` (usually
   `.`, the workspace root) and `members` listing every other member. An umbrella repository is not
   the same as an issue labelled `umbrella`: that label makes Mergeward treat the issue as a group of
@@ -70,18 +68,7 @@ Work out the new file for every repository, not only the one the user talked abo
 
 ## 4. Check the whole project against the rules
 
-Before showing anything, check the full set of new files together against the rules in
-[the reference](reference/project.md#rules):
-
-- every file is valid on its own: only known fields, `version: 1`, a valid project name;
-- every listed member's file names the project itself (`project: <name>`);
-- every `path` is relative (not absolute, no `..`, no `~`, `/` between directories) and no
-  two members have the same `path`;
-- `lands_after` names only members and has no cycle (a member that lands after another that,
-  directly or through others, lands after it);
-- the umbrella's `members` names only members;
-- each repository is added to Mergeward in the same account (or one that shares its owner);
-- no repository is listed twice in one `lands_after` or `members`.
+Before showing anything, check the full set of new files together against [the rules](reference/project.md#rules).
 
 If the change the user asked for breaks a rule, refuse to propose it: say which rule and which
 repositories, and suggest a fix (another `path`, dropping one `lands_after` entry). Do not show
@@ -113,4 +100,4 @@ pull requests is merged." Until all are merged, Mergeward may report a problem o
 
 Tell the user that each of these pull requests always needs a person to merge it, because
 `.mergeward/**` is protected and Mergeward never merges it on its own. Do not add a `ready`
-label, or any label, anywhere. Report every URL. Tell the user that a ticket can name the members it needs with a `repos: <path>, <path>` line of its own, instead of running across the whole project, which needs the project to have no problems.
+label, or any label, anywhere. Report every URL. Tell the user that a ticket can name the members it needs with a `repos: <path>, <path>` line of its own, each member given by its `path` or its `owner/name`, instead of running across the whole project, which needs the project to have no problems.
