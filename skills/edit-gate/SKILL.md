@@ -47,10 +47,6 @@ Propose each of these and ask the user to confirm each one on its own:
 
 Keep the other fields at the defaults (leave them out) unless the user asks.
 
-Also ask whether the repository gates pull requests Mergeward did not open: the setting **Pull
-requests Mergeward did not open** on the repository's Settings page in the dashboard. See
-"Pull requests Mergeward did not open" below.
-
 ## 4. Changes to an existing file
 
 Apply what the user asked, and nothing else. Then sort the changes into two lists.
@@ -117,19 +113,13 @@ Decide where each wish belongs:
 Read the current file from the base branch as in step 2, for the default branch
 (`git show origin/<default>:.mergeward/review.md`, never the working copy). If it is there,
 keep every rule the user did not ask to change. Write each rule as a short plain sentence.
-Tell the user:
+Tell the user the points under [Review rules](reference/gate.md#review-rules-mergewardreviewmd)
+in the reference. Then:
 
-- A rule can only raise the risk or say the change does not match the ticket, so it can only
-  send more pull requests to a person.
-- Do **not** write a rule that asks to lower the risk, skip the review or approve ("small
-  changes to docs are low risk", "approve changes by the billing team"). Refuse it, and say
-  that such a line would be ignored by the reviewer anyway.
-- The file does nothing when `review.model_review` is `off`. Read the effective value from
-  `gate.yml` on the base branch and warn if it is `off`.
-- Keep the file under 20,000 characters. A longer file is not cut: the review is not run and
-  every pull request needs a person. Count the characters and refuse to write a longer file.
-- On the server, a runner older than 0.4.0 reviews without the file and its verdict does not
-  count, so the pull request needs a person until the runner is updated.
+- Refuse a rule that asks to lower the risk, skip the review or approve ("small changes to
+  docs are low risk", "approve changes by the billing team").
+- Read the effective `review.model_review` from `gate.yml` on the base branch and warn if it is `off`.
+- Count the characters and refuse to write a file over 20,000.
 
 ## 5. Confirm
 
