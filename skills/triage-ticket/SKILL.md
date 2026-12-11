@@ -55,11 +55,12 @@ When you change a ticket that exists, put each change's reason in the comment yo
 3. Draft the new description: the user's answers worked into the existing text, keeping what is
    already there. It needs a scope and acceptance criteria as a task list (`- [ ] ...`), or an
    "Acceptance criteria" heading with a list under it.
-4. A long answer, or a picture, can go in a comment from the user instead. Mergeward reads a
+4. A long answer can go in a comment from the user instead, and so can a picture. Mergeward reads a
    comment only from someone the repository trusts (the owner, a member or a trusted author), so
    use this only when the user is one of them. The description still gets the scope and the
    acceptance criteria. Post the comment only after the user confirms its exact text. A picture
-   is one the user attaches to the comment themselves.
+   the user attaches to the comment reaches the agent on GitHub only. On GitLab or Jira, the user
+   describes the picture in words in the comment instead.
 5. Show the full new description and wait for the user to confirm it. Then edit the ticket
    (`gh issue edit` or `glab issue update`).
 6. Offer to add the ready label (see "Put the ready label back").
@@ -275,7 +276,8 @@ Mergeward answered the ticket instead of changing code. The answer is in its com
 2. Say that a reply starting `/mergeward` on the ticket follows it up. Offer to draft one. Say what
    limits a reply: Mergeward acts only on a reply from the owner, a member or a trusted author; a
    reply is cut at 4,000 characters; and the agent is given the newest 30 entries of the
-   conversation (the pull request's limit is 20 comments, not this one). The owner or a member of the
+   conversation. (A pull request's revision is different: it takes at most 20 new `/mergeward`
+   comments at a time, the oldest first, and leaves the rest for the next one.) The owner or a member of the
    owning team can also reply from the ticket's page: under "Mergeward's answer", write the reply and press
    **Send reply**.
 3. Post the comment only after the user confirms its exact text. Otherwise change nothing.
@@ -296,8 +298,7 @@ tickets that were ready" and says "It starts once #n is merged, so it builds on 
 ## Paused
 
 A job held by a usage limit has not failed. The ticket keeps `mergeward:running` and Mergeward
-comments "Mergeward paused this ticket: …". Quote it. When the comment gives a time, it says "Nothing: it starts again by itself. To start it sooner,
-retry from the ticket's page", and the ticket starts again by itself at that time; **Retry now**, the button on the
+comments "Mergeward paused this ticket: …". Quote it. When the comment gives a time, it says "Nothing: it starts again by itself." under "What to do next:", and "To start it sooner, retry from the ticket's page" as a line under its dashboard links. The ticket starts again by itself at that time; **Retry now**, the button on the
 ticket's page, starts it sooner. When it gives no time, it says "Retry from the ticket's page once the limit has
 cleared", and the ticket does not start by itself: the user presses **Retry now** once the limit has cleared. Change nothing: do
 not add the ready label or edit the ticket.
