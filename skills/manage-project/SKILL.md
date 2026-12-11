@@ -1,6 +1,6 @@
 ---
 name: manage-project
-description: Create or change a Mergeward project, a group of repositories worked on together, by writing `.mergeward/project.yml` in every member repository (and the umbrella, if any) so they all agree. Opens one pull request per repository. Use when setting up a project, adding or removing a member, or changing a member's path, landing order or verify command.
+description: Create or change a Mergeward project, a group of repositories worked on together, by writing `.mergeward/project.yml` in every member repository (and the umbrella, if any) so they all agree. Opens one pull request in each repository whose file changes. Use when setting up a project, adding or removing a member, or changing a member's path, landing order or verify command.
 ---
 
 # Set up or change a project across its repositories
@@ -77,7 +77,9 @@ Before showing anything, check the full set of new files together against the ru
   two members have the same `path`;
 - `lands_after` names only members and has no cycle (a member that lands after another that,
   directly or through others, lands after it);
-- the umbrella's `members` names only members.
+- the umbrella's `members` names only members;
+- each repository is added to Mergeward in the same account (or one that shares its owner);
+- no repository is listed twice in one `lands_after` or `members`.
 
 If the change the user asked for breaks a rule, refuse to propose it: say which rule and which
 repositories, and suggest a fix (another `path`, dropping one `lands_after` entry). Do not show
@@ -105,8 +107,7 @@ Once they are all open, edit each description so that it links every other one
 (`gh pr edit <number> --repo <owner/name> --body-file <file>` or
 `glab mr update <number> --repo <path> --description "$(cat <file>)"`). Each description has the
 summary, the links, and this sentence: "The project only takes effect once every one of these
-pull requests is merged." Until then the repositories disagree, and Mergeward reports the project
-as having problems rather than using it.
+pull requests is merged." Until all are merged, Mergeward may report a problem or run a ticket in fewer repositories.
 
 Tell the user that each of these pull requests always needs a person to merge it, because
 `.mergeward/**` is protected and Mergeward never merges it on its own. Do not add a `ready`
