@@ -35,10 +35,12 @@ and say so plainly (for example "`gh` is not installed" or "`gh` is not logged i
 - Note what the comments hold: a specification, a stylesheet, a decision, a picture. Only the
   comments of people the repository trusts reach an agent, but the user decides what goes into
   the parts.
-- If `.mergeward/gate.yml` exists, read `auto_merge.max_lines_changed` and
+- Read `.mergeward/gate.yml` for `auto_merge.max_lines_changed` and
   `auto_merge.max_files_changed`. A change above them needs a human to merge, so a part
-  should stay under them. If the file or a key is missing, use the defaults (200 lines, 10
-  files) and say so.
+  should stay under them. If a key is missing, use the defaults (200 lines, 10 files) and
+  say so. If the file is missing, or it is invalid or has an unknown key, the gate fails
+  closed: every pull request waits for a person whatever its size, so part size does not
+  decide auto-merge. Say so.
 - Judge what is too large against those limits: estimate the lines and files each criterion
   touches by looking at the code. Say which limit the ticket would break. If the ticket
   already fits, tell the user and suggest not splitting it.
@@ -53,6 +55,9 @@ and say so plainly (for example "`gh` is not installed" or "`gh` is not logged i
   `depends-on: <that part>` (several: `depends-on: <a>, <b>`). Parts that are independent
   carry no `depends-on:` line. Do not chain independent parts to make an order.
 - Add a `Related: #<original>` line to every part.
+- Copy the original's `repos:` line, and its `agent:` and `runner:` labels, to each part,
+  unless the user says otherwise. A part without them runs across the whole project, or on
+  the default agent and runner.
 - A part is a new issue, so it is not given the original's comments. What Mergeward gives it:
   - The title, description and last comments of the issues the part names, and only on GitHub, for
     issues in the repository itself or in another GitHub repository of the account, or of an account
@@ -80,7 +85,7 @@ Show, before anything is created: the parts in order with their full bodies and 
 dependencies between them, each with its reason and confidence, a table mapping each original criterion to its part (or to
 "dropped"), and the estimated size against the limits. Do not create anything until the user
 answers; offer the choices from "Reason and confidence". Apply their changes and show it again. Do not add a `ready` label to any part
-unless the user says so. A ready ticket starts only when its author is the owner or an allowed author, or it is assigned to the owner or a member, so assign it when someone else or Mergeward wrote it. A member's own ticket starts once it is assigned to the owner or a member.
+unless the user says so. A ready ticket starts only when its author is the owner or an allowed author, or it is assigned to the owner or a member, or the owner or a member presses **Start** beside it on the Tickets page. So assign it when someone else or Mergeward wrote it. A member's own ticket starts once it is assigned to the owner or a member.
 
 ## 5. Create
 
@@ -88,7 +93,7 @@ Create the parts in dependency order, so a `depends-on:` line can name a real nu
 write each body to a temporary file, then
 `gh issue create --title "<title>" --body-file <file> --label "<model label>"` or
 `glab issue create --title "<title>" --description "$(cat <file>)" --label "<model label>"`. Write the number the
-CLI prints into later parts as `depends-on: #n`. Before creating, check each body against
+CLI prints into later parts as `depends-on: #n`. Give each part the `agent:` and `runner:` labels copied from the original, unless the user said otherwise, and its own `model:` label. Before creating, check each body against
 the shapes in the templates. These are this skill's own shape for a change part, not Mergeward's
 rules: a scope, at least one `- [ ]` criterion, and a title that starts with a verb rather than
 with one of the question words Mergeward reads as a question (such as `Spike`, `Investigate`,
@@ -97,7 +102,7 @@ criteria. That `Spike:` start is what makes Mergeward read the part as a questio
 no criteria. Stop and report if a create fails; do not retry blindly or create duplicates.
 
 After creating a part with a `depends-on: #m` line, also add the platform's native link from
-it (`#n`) to `#m`. Mergeward reads both the same way. The GitHub API takes the blocker's id,
+it (`#n`) to `#m`. Mergeward reads both the same way, but only for a blocker in the same repository. The GitHub API takes the blocker's id,
 not its number:
 
 - GitHub: `id=$(gh api "repos/{owner}/{repo}/issues/<m>" --jq .id)`, then
@@ -115,7 +120,7 @@ dependencies and any dropped criteria: `gh issue comment <n> --body-file <file>`
 `glab issue note <n> --message "$(cat <file>)"`. Do not close, relabel or edit the original.
 Then offer, and do only if the user agrees, one of: closing the original, or making it a real
 umbrella (add the `umbrella` label and a `- [ ] #n` checklist of the parts to its description,
-as `create-ticket`'s umbrella template shows). Mergeward reads every `- [ ]` item that names a ticket as a subtask, so first turn the original's own acceptance criteria into plain list items or a sentence; only the parts stay checklist items. Add `ready` to it only when the user asks, and say what it does: a ready umbrella makes each ticket
+as `create-ticket`'s umbrella template shows). Mergeward reads an umbrella only when its author is trusted or it is assigned to the owner or a member, so assign it when someone else wrote it, as `create-ticket` says. Mergeward reads every `- [ ]` item that names a ticket as a subtask, so first turn the original's own acceptance criteria into plain list items or a sentence; only the parts stay checklist items. Add `ready` to it only when the user asks, and say what it does: a ready umbrella makes each ticket
 of its checklist that has not started ready, once, and taking the label off does not undo that.
 With the Mergeward server, Mergeward never runs the umbrella itself; the local script skips it too, and does not
 read `depends-on:`. Report the URLs.
