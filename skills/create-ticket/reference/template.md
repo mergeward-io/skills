@@ -93,7 +93,7 @@ repository's allowed authors (on GitLab and Jira, also Mergeward's own user), or
 (a member's own umbrella needs an assignment; assigning an allowed author vouches for nothing). It then reads each
 `- [ ] #n` item (or `owner/repo#n` in another repository) as a subtask and keeps a status block
 at the end of the description, between `<!-- mergeward:umbrella:start -->` and
-`<!-- mergeward:umbrella:end -->`. It takes the first ticket named anywhere in a checklist item,
+`<!-- mergeward:umbrella:end -->` (on Jira an item is the issue key, `- [ ] SHOP-12`, and no status block is written there). It takes the first ticket named anywhere in a checklist item,
 so `- [ ] Fix the regression from #98` makes #98 a subtask. The description therefore holds no
 other `- [ ]` item that names a ticket. The rest of the description is free text, so a
 ticket put off until later is named in a sentence, not as a checklist item. A checklist item in a repository that is not in this Mergeward account is listed as *Not tracked*. Leave out
