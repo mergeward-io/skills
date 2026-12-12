@@ -194,9 +194,12 @@ the headline, and "Shadow:" in front of it in shadow mode.
      The same comment can end `Not merged: ` with no "Waiting:", for one of the other waits below. Match
      them by their words, say what each waits for, and say the user need do nothing: Mergeward goes
      on by itself.
-     - `#N is merging into <branch> first. This pull request waits its turn: …`: another pull
-       request on the branch merges first (one auto-merge at a time, oldest verdict first). This one
-       goes after it.
+     - `#N is ahead of this pull request in the line to merge into <branch>. This pull request waits its turn: …`: another pull
+       request on the branch is ahead in the line (one auto-merge at a time, oldest verdict first); it
+       may itself be waiting for a runner or for its checks. This one goes after it.
+     - `**Mergeward: this pull request's turn to merge has come, but it is being brought up to date first.**`: the
+       branch it merges into has moved since its checks ran, so a runner merges it into the branch and runs the
+       verify commands again, and the gate judges the new commit. Said once for each judged commit.
      - `Waiting for the host to merge <branch> into the branch; the gate judges the new commit once its
        checks have run.`: the branch is being brought up to date; the gate judges the new commit
        once its checks have run.
