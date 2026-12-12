@@ -23,7 +23,10 @@ Part of #120: what this part delivers on its own, in one or two sentences.
 - [ ] Tests that prove it.
 
 Related: #120
+repos: <path>, <path>
 ```
+
+The `repos:` line is optional. Copy the original's `repos:` line when it has one, and leave it out when it does not.
 
 ## A part that must come after another
 
@@ -40,8 +43,11 @@ Part of #120: what this part adds once the first part is merged.
 - [ ] Another original criterion, copied unchanged.
 
 Related: #120
+repos: <path>, <path>
 depends-on: #121
 ```
+
+As above, the `repos:` line is optional: copy the original's `repos:` line when it has one, and leave it out when it does not.
 
 ## A spike part
 
