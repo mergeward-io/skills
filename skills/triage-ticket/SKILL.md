@@ -56,8 +56,9 @@ When you change a ticket that exists, put each change's reason in the comment yo
 1. Quote Mergeward's questions from its comment, as they are written.
 2. Ask the user the questions one at a time, in plain words. Do not invent answers.
 3. Draft the new description: the user's answers worked into the existing text, keeping what is
-   already there. It needs a scope and acceptance criteria as a task list (`- [ ] ...`), or an
-   "Acceptance criteria" heading with a list under it.
+   already there. This skill asks for a scope and acceptance criteria as a task list (`- [ ] ...`);
+   that is the skill's own shape. Mergeward itself needs less: a task item, an "Acceptance criteria"
+   heading with something under it, any list, or 20 words, and it reads no `## Scope` heading.
 4. A long answer can go in a comment from the user instead, and so can a picture. Mergeward reads a
    comment only from someone the repository trusts (the owner, a member or a trusted author), so
    use this only when the user is one of them. The description still gets the scope and the
@@ -146,7 +147,8 @@ the headline, and "Shadow:" in front of it in shadow mode.
    this pull request and is handing it to you:", where N can be 1) and no one has commented after it, summarise in a
    few lines what Mergeward tried and why the pull request still cannot merge. Then offer the two
    ways on: push a fix to the branch, or comment `/mergeward <what to change>` on the pull request
-   (for a conflict, `/mergeward Resolve conflicts`). Post a comment only after the user confirms its
+   (for a conflict, `/mergeward Resolve conflicts`). A reply must start with `/mergeward`, followed by
+   what to change: a comment with `/mergeward` alone, or with it later in the text, is not read. Post a comment only after the user confirms its
    exact text. Otherwise change nothing.
 
    The hand-over and the gate's verdict are one comment: the hand-over text first, then the gate's
