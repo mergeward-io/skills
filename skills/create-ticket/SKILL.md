@@ -145,7 +145,7 @@ milestone and issue type where used, and whether it will carry the ready label (
 For more than a few tickets, write the full drafts to a file the user can open and show a table
 of titles, labels and dependencies in the conversation. For several tickets, show every one
 and the umbrella. Do not create anything until the user answers; offer the choices from "Reason and confidence". Add the ready label (named
-`ready` unless the user says the repository uses another) only if the user asks for it. A ready ticket starts only when its author is the owner or an allowed author, or it is assigned to the owner or a member, so assign it when someone else wrote it, or when Mergeward wrote it on GitHub, where it writes as its App. On GitLab and Jira it writes as the user who owns the stored credentials, a trusted author, so its ticket needs no assignment. A member's own ticket starts once it is assigned to the owner or a member.
+`ready` unless the user says the repository uses another) only if the user asks for it. A ready ticket starts only when its author is the owner or an allowed author, or it is assigned to the owner or a member, or the owner or a member presses **Start** beside it on the Tickets page. So assign it when someone else wrote it, or when Mergeward wrote it on GitHub, where it writes as its App. On GitLab and Jira Mergeward writes as the owner of the stored token, a trusted author, so its own tickets need no assignment there. A member's own ticket starts once it is assigned to the owner or a member.
 
 ## 8. Create
 

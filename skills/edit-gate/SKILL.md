@@ -98,7 +98,7 @@ this one. Such pull requests merge alone only where review.model_review is off."
 under "Loosens the gate" and is confirmed on its own, as above. If the user keeps `required`,
 say that those pull requests will all wait for a person.
 
-A labelled pull request is gated only when it is not a draft, its branch is not in a fork, and someone vouches for it (its author is the owner or an allowed author, or it is assigned to the owner or a member); otherwise it shows *Not gated* on the dashboard, and the dashboard's docs list the rules in full.
+A labelled pull request is gated only when it is not a draft, its branch is not in a fork, its branch is not one of Mergeward's, and someone vouches for it (its author is the owner or an allowed author, or it is assigned to the owner or a member); otherwise it shows *Not gated* on the dashboard, and the dashboard's docs list the rules in full.
 
 ## 4a. A judgement about the change: `.mergeward/review.md`
 

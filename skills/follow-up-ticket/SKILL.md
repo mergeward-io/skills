@@ -42,14 +42,15 @@ and the author. Look at the code the comment is about before drafting.
   including tests, and a `Related:` line that links the pull request, for example
   `Related: #123` (the pull request number; on GitLab a merge request is `!123`, since `#123` there is an
   issue; write the full URL if it is in another repository). Quote the comment's URL, file and
-  line under the scope, and its words too: the agent that runs the ticket is given the
+  line under the scope, and its words too, but leave off a question mark that ends them (or put the question in words:
+  "The reviewer asks whether this should retry."), since Mergeward reads a ticket with a sentence ending in `?` as a question and checks no criteria: the agent that runs the ticket is given the
   description, not the comment behind an address.
 - Only criteria the comment supports. Do not invent requirements; put doubts in the open
   questions you show the user instead.
 - If it must wait for another ticket, add a line of its own, `depends-on: #<n>`.
 - In a project of several repositories, a line of its own, `repos: <path>, <path>`, narrows the ticket to those members, as `create-ticket` shows.
 - Pick labels only from `gh label list` or `glab label list`. Never add a `ready` label
-  unless the user says so; if they do, add it. A ready ticket starts only when its author is the owner or an allowed author, or it is assigned to the owner or a member, or the owner or a member presses **Start** beside it on the Tickets page. So assign it when someone else wrote it, or when Mergeward wrote it on GitHub, where it writes as its App. On GitLab and Jira it writes as the user who owns the stored credentials, a trusted author, so its ticket needs no assignment. A member's own ticket starts once it is assigned to the owner or a member.
+  unless the user says so; if they do, add it. A ready ticket starts only when its author is the owner or an allowed author, or it is assigned to the owner or a member, or the owner or a member presses **Start** beside it on the Tickets page. So assign it when someone else wrote it, or when Mergeward wrote it on GitHub, where it writes as its App. On GitLab and Jira Mergeward writes as the owner of the stored token, a trusted author, so its own tickets need no assignment there. A member's own ticket starts once it is assigned to the owner or a member.
 - Give the ticket a `model:` label, without waiting to be asked, with a one-line reason. Match
   the repository's recent tickets first; otherwise pick by size and risk, as in
   [the template](reference/template.md#model-labels). Leave it out only when the repository has
@@ -64,7 +65,7 @@ to file it, stop: nothing was created.
 ## 5. Create
 
 Before creating, check the body against the rules in the template. A change needs a scope, at
-least one `- [ ]` criterion and a title that is not a question (this skill's own shape; Mergeward itself
+least one `- [ ]` criterion and a title and a body with no sentence ending in `?` (this skill's own shape; Mergeward itself
 takes a task item, an acceptance criteria heading with something under it, any list, or 20 words, and
 reads no `## Scope` heading). A spike has a title that starts with
 `Spike:`, a `## Questions` section (the expected shape; Mergeward does not check it) and no scope
