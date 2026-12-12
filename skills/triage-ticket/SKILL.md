@@ -28,8 +28,8 @@ Look at the labels:
   `mergeward:running`, the second with none): go to "Not started".
 - Anything else (running, merged, or no Mergeward label): say which state the ticket is in
   and stop. Edit nothing, add no label. Two cases to name:
-  - Latest comment "The pull request was closed without merging. Add the `ready` label to start
-    this ticket again.": quote it and say adding the ready label starts the ticket again, with a
+  - Latest comment "The pull request was closed without merging.": quote it and say adding the
+    repository's ready label starts the ticket again, with a
     new pull request (see "Pull request open"). Offer it as under "Put the ready label back".
   - A ready ticket with no Mergeward label and no comment has not been vouched for (see the note
     on trust at the end).
@@ -117,8 +117,8 @@ the headline, and "Shadow:" in front of it in shadow mode.
    state` or `glab mr view <n>`). If it is closed and not merged, and it is not part of a change set
    with other pull requests still open (for those, see the next case):
    - Say nothing more happens on its own, and the dashboard shows the ticket under Needs you.
-   - Quote Mergeward's comment on the ticket, "The pull request was closed without merging. Add
-     the `ready` label to start this ticket again.", if there. Say the two ways on: close the ticket if the change is not wanted, or add the ready
+   - Quote Mergeward's comment on the ticket, "The pull request was closed without merging.",
+     if there, and say to add the repository's ready label. Say the two ways on: close the ticket if the change is not wanted, or add the ready
      label again to have Mergeward start over. A new run starts from the base branch, not from the closed pull
      request's commits, replaces the old branch and opens a new pull request, so the closed one
      cannot be reopened afterwards.
