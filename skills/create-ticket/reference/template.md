@@ -43,7 +43,8 @@ GitLab and Jira. Keep the scope and the acceptance criteria in the description.
 
 Mergeward treats a ticket as a question when its title starts with `Spike:`, `Investigate`, `Research`,
 `Explore`, `Evaluate`, `Should`, `How`, `What`, `Why` or `Which`, or when the title or body has a sentence
-ending in `?`. No criteria are required. The agent answers on the ticket, or changes code if it judges it must.
+ending in `?`. No criteria are required, but the description is: a spike with an empty body is sent back with
+"What should change? The ticket has no description." The agent answers on the ticket, or changes code if it judges it must.
 
 A title that starts with one of those words makes Mergeward treat the ticket as a question: it only waives
 the acceptance criteria, and the agent decides whether to answer or to change code. So start a change's

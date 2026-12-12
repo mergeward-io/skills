@@ -89,12 +89,13 @@ without an answer.
   are `agent:claude` and `agent:copilot`, and with the Mergeward server any other name gets a question back instead of a job, while with the local script an unknown agent fails the ticket; a `runner:<way>` label picks the
   way to run it (for example on GitHub Actions). Add one only when the user asks for an agent
   or a way to run, and only when the repository has that label (`gh label list`). If it does not,
-  ask before creating it, as for `model:` labels. Never add either unasked.
+  ask before creating it, as for `model:` labels. Never add either unasked. The local script ignores
+  the `runner:` label.
 - When the repository has a `.mergeward/project.yml` with no problems, a ticket runs across the project's
   repositories; otherwise it runs in its own repository alone. A line of its own, `repos: <path>, <path>`, narrows it to those members by their
   `path` or `owner/name`; the ticket's own repository is always included. A name that matches no member
   is left out: only the ticket's page in Mergeward says so, and nothing is written on the issue, so copy the paths from `project.yml`. Write the line only when the user says
-  which repositories the change touches.
+  which repositories the change touches. The local script ignores the `repos:` line.
 
 ## 5. Several tickets at once
 
