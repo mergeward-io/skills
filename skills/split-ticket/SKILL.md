@@ -85,7 +85,7 @@ Show, before anything is created: the parts in order with their full bodies and 
 dependencies between them, each with its reason and confidence, a table mapping each original criterion to its part (or to
 "dropped"), and the estimated size against the limits. Do not create anything until the user
 answers; offer the choices from "Reason and confidence". Apply their changes and show it again. Do not add a `ready` label to any part
-unless the user says so. A ready ticket starts only when its author is the owner or an allowed author, or it is assigned to the owner or a member, or the owner or a member presses **Start** beside it on the Tickets page. So assign it when someone else or Mergeward wrote it. A member's own ticket starts once it is assigned to the owner or a member.
+unless the user says so. A ready ticket starts only when its author is the owner or an allowed author, or it is assigned to the owner or a member, or the owner or a member presses **Start** beside it on the Tickets page. So assign it when someone else wrote it, or when Mergeward wrote it on GitHub, where it writes as its App. On GitLab and Jira Mergeward writes as the owner of the stored token, a trusted author, so its parts need no assignment there. A member's own ticket starts once it is assigned to the owner or a member.
 
 ## 5. Create
 
@@ -95,9 +95,12 @@ write each body to a temporary file, then
 `glab issue create --title "<title>" --description "$(cat <file>)" --label "<model label>"`. Write the number the
 CLI prints into later parts as `depends-on: #n`. Give each part the `agent:` and `runner:` labels copied from the original, unless the user said otherwise, and its own `model:` label. Before creating, check each body against
 the shapes in the templates. These are this skill's own shape for a change part, not Mergeward's
-rules: a scope, at least one `- [ ]` criterion, and a title that starts with a verb rather than
-with one of the question words Mergeward reads as a question (such as `Spike`, `Investigate`,
-`How` or `Should`). A spike part has a title that starts with `Spike:`, `## Questions` and no
+rules: a scope, at least one `- [ ]` criterion, a title that starts with a verb rather than with a
+question word, and no sentence ending in `?` in its title or body. Mergeward reads a ticket
+as a question when either of those holds, and a change part read that way loses its criteria
+check. The words it reads as a question are listed in
+[create-ticket's template](https://github.com/mergeward-io/skills/blob/main/skills/create-ticket/reference/template.md#spike-a-question-to-answer-usually-no-code-change),
+so keep to that list rather than a copy of it here. A spike part has a title that starts with `Spike:`, `## Questions` and no
 criteria. That `Spike:` start is what makes Mergeward read the part as a question, so it asks for
 no criteria. Stop and report if a create fails; do not retry blindly or create duplicates.
 
