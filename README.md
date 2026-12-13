@@ -65,22 +65,12 @@ without Mergeward's version stamp, so Mergeward cannot tell an APM install's ver
 
 **To try them** from a clone: `claude --plugin-dir .`
 
-## Changing a skill
+## Changes
 
-`npm test` runs the tests of its own checks, then checks the frontmatter of every skill, that the
-relative links in each `SKILL.md` point to a file inside the skill and, when they name a `#anchor`, to a
-heading of that file, that the skills listed in this README are the folders under `skills/`, and that `package.json`,
-`.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` agree. Bump the version in
-both `package.json` and `.claude-plugin/plugin.json` in every change to a skill (CI fails a pull
-request that does not): Mergeward stamps it into each copy it installs and reports older copies
-as outdated.
-
-A push to `main` with a version that is not on npm yet publishes it as
-[`@mergeward/skills`](https://www.npmjs.com/package/@mergeward/skills), which Mergeward
-depends on.
-
-Mergeward's own tests also check the skills against what it parses (ticket shapes, the gate and
-project files), so a change here may need a matching change there.
+This repository is a copy of the published
+[`@mergeward/skills`](https://www.npmjs.com/package/@mergeward/skills) package: the skills are
+written alongside Mergeward itself, and each published version is copied here within the hour.
+Pull requests here are not merged; open an issue to report a problem or suggest a change.
 
 ## Licence
 
